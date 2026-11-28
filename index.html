@@ -466,7 +466,7 @@ note.insertAdjacentHTML('afterend','<div class="cycle-controls"><button class="c
 const fill=section.querySelector('.cycle-fill'),toggle=section.querySelector('[data-act=toggle]');
 let cur=-1,paused=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,visible=false,hover=false,hold=0;
 function paint(){toggle.textContent=paused?'▶':'❚❚';toggle.setAttribute('aria-label',paused?'Play':'Pause')}
-function setStep(i,user){cur=(i+nodes.length)%nodes.length;if(user)hold=Date.now()+7000;
+function setStep(i,user){cur=(i+nodes.length)%nodes.length;if(user)hold=Date.now()+11000;
 nodes.forEach((n,k)=>{n.classList.toggle('active-step',k===cur);n.classList.toggle('done',k<cur);n.setAttribute('aria-pressed',String(k===cur))});
 arrows.forEach((a,k)=>{a.classList.toggle('on',k<cur);a.classList.toggle('flow',k===cur)});
 note.textContent='0'+(cur+1)+' / 0'+nodes.length+' — '+msgs[cur];fill.style.width=((cur+1)/nodes.length*100)+'%'}
@@ -476,7 +476,7 @@ section.querySelector('[data-act=next]').addEventListener('click',()=>setStep(cu
 toggle.addEventListener('click',()=>{paused=!paused;hold=0;paint()});
 cyc.addEventListener('mouseenter',()=>hover=true);cyc.addEventListener('mouseleave',()=>hover=false);
 new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;if(visible&&cur<0)setStep(0)}),{threshold:.4}).observe(cyc);
-setInterval(()=>{if(paused||hover||!visible||Date.now()<hold)return;setStep(cur+1)},2800);paint();
+setInterval(()=>{if(paused||hover||!visible||Date.now()<hold)return;setStep(cur+1)},6500);paint();
 })();
 
 // Circular practice v3 layer: icons, token rail, detail card (reads the active step from the node classes)
@@ -550,9 +550,9 @@ tiles.forEach((t,i)=>t.onclick=()=>{const inp=document.querySelector('#explore .
 let w=0,ch=0,del=false,hold=0;
 function tick(){const full=words[w][0];
  if(hold){hold--;return setTimeout(tick,60)}
- if(!del){ch++;wordEl.textContent=full.slice(0,ch);tiles.forEach((t,i)=>t.classList.toggle('lit',i===words[w][1]));if(ch===full.length){del=true;hold=22}}
+ if(!del){ch++;wordEl.textContent=full.slice(0,ch);tiles.forEach((t,i)=>t.classList.toggle('lit',i===words[w][1]));if(ch===full.length){del=true;hold=80}}
  else{ch--;wordEl.textContent=full.slice(0,ch);if(ch===0){del=false;w=(w+1)%words.length;tiles.forEach(t=>t.classList.remove('lit'))}}
- setTimeout(tick,del?38:85)}
-tick();
+ setTimeout(tick,del?45:105)}
+setTimeout(tick,1200);
 })();
 </script></body></html>
