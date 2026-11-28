@@ -304,15 +304,15 @@ const items=[
  {name:'Designing Brand Identity',cat:'Books',img:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=80',condition:'Like new',shared:5,loc:'Library pickup'},
  {name:'Woodworking Hand Tool Set',cat:'Tools',img:'tool-hand-tools.jpg',condition:'Excellent',shared:4,loc:'South Building'},
  {name:'Professional T-Square Drafting Ruler',cat:'Tools',img:'tool-t-square.jpg',condition:'Good',shared:7,loc:'Design & Media Center'},
- {name:'Over-Ear Headphones',cat:'Electronics',img:'items/headphones.svg',condition:'Great',shared:9,loc:'Design & Media Center'},
- {name:'Portable Bluetooth Speaker',cat:'Electronics',img:'items/speaker.svg',condition:'Good',shared:12,loc:'Tower Building'},
+ {name:'Over-Ear Headphones',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Sennheiser_HD_598_over-ear_headphones_%2831514940057%29.jpg?width=900',condition:'Great',shared:9,loc:'Design & Media Center'},
+ {name:'Portable Bluetooth Speaker',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Charge_4_1v2.jpg?width=900',condition:'Good',shared:12,loc:'Tower Building'},
  {name:'LED Light Pad',cat:'Studio Equipment',img:'items/light-pad.svg',condition:'Excellent',shared:5,loc:'Design & Media Center'},
  {name:'Tabletop Easel',cat:'Studio Equipment',img:'items/easel.svg',condition:'Good',shared:6,loc:'South Building'},
  {name:'Lavalier Microphone Kit',cat:'Electronics',img:'items/lavalier-mic.svg',condition:'Excellent',shared:8,loc:'Design & Media Center'},
- {name:'Watercolor Travel Set',cat:'Art Supplies',img:'items/watercolor-set.svg',condition:'Good',shared:11,loc:'South Building'},
+ {name:'Watercolor Travel Set',cat:'Art Supplies',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Set_of_watercolor_paints_-_Ariel_Waldman.jpg?width=900',condition:'Good',shared:11,loc:'South Building'},
  {name:'Color Formula Guide',cat:'Books',img:'items/color-guide.svg',condition:'Like new',shared:4,loc:'Library pickup'},
- {name:'Hot Glue Gun',cat:'Tools',img:'items/glue-gun.svg',condition:'Great',shared:10,loc:'South Building'},
- {name:'Portable 1TB SSD Drive',cat:'Electronics',img:'items/portable-ssd.svg',condition:'Excellent',shared:7,loc:'Library pickup'}];
+ {name:'Hot Glue Gun',cat:'Tools',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Stanley-Hot-Glue-Gun-GR35K.jpg?width=900',condition:'Great',shared:10,loc:'South Building'},
+ {name:'Portable 1TB SSD Drive',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Extreme_Portable_SSD_-_1TB%2C_USB-C_%2841036158305%29.jpg?width=900',condition:'Excellent',shared:7,loc:'Library pickup'}];
 const gallerySets=[
  ['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85','https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=1200&q=85','https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1200&q=85'],
  ['https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&q=85','https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85','https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=1200&q=85'],
@@ -555,4 +555,8 @@ function tick(){const full=words[w][0];
  setTimeout(tick,del?45:105)}
 setTimeout(tick,1200);
 })();
+
+// real photos are hotlinked; if one fails to load, fall back to the local illustration
+const IMG_FALLBACK={"https://commons.wikimedia.org/wiki/Special:FilePath/Sennheiser_HD_598_over-ear_headphones_%2831514940057%29.jpg?width=900": "items/headphones.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Charge_4_1v2.jpg?width=900": "items/speaker.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Extreme_Portable_SSD_-_1TB%2C_USB-C_%2841036158305%29.jpg?width=900": "items/portable-ssd.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Stanley-Hot-Glue-Gun-GR35K.jpg?width=900": "items/glue-gun.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Set_of_watercolor_paints_-_Ariel_Waldman.jpg?width=900": "items/watercolor-set.svg"};
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const k=Object.keys(IMG_FALLBACK).find(x=>t.src===x||t.src.startsWith(x.split('?')[0]));if(k){t.src=IMG_FALLBACK[k]}}},true);
 </script></body></html>
