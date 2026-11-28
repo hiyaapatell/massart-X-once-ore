@@ -271,6 +271,10 @@
 .modal-card .modal-gallery{min-height:430px}
 .modal-card .modal-gallery>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover;object-position:center 35%}
 @media(max-width:800px){.modal-card .modal-gallery{min-height:300px}}
+
+.modal-gallery>img{transition:opacity .28s ease,transform .6s cubic-bezier(.16,1,.3,1)!important}
+.modal-gallery>img.gallery-changing{opacity:0}
+.gallery-count{font:700 11px 'DM Mono',monospace;letter-spacing:.1em;color:#fff;background:rgba(16,18,20,.55);padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
@@ -310,7 +314,7 @@ const items=[
  {name:'Woodworking Hand Tool Set',cat:'Tools',img:'tool-hand-tools.jpg',condition:'Excellent',shared:4,loc:'South Building'},
  {name:'Professional T-Square Drafting Ruler',cat:'Tools',img:'tool-t-square.jpg',condition:'Good',shared:7,loc:'Design & Media Center'},
  {name:'Over-Ear Headphones',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Sennheiser_HD_598_over-ear_headphones_%2831514940057%29.jpg?width=900',condition:'Great',shared:9,loc:'Design & Media Center'},
- {name:'Portable Bluetooth Speaker',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Charge_4_1v2.jpg?width=900',condition:'Good',shared:12,loc:'Tower Building'},
+ {name:'Portable Bluetooth Speaker',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Vooni_Splash_Speaker_HR686-2179.jpg?width=900',condition:'Good',shared:12,loc:'Tower Building'},
  {name:'LED Light Panel',cat:'Studio Equipment',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Led_Lights_Panel.jpg?width=900',condition:'Excellent',shared:5,loc:'Design & Media Center'},
  {name:'Artist Tripod Easel',cat:'Studio Equipment',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Tripod_easel.jpg?width=900',condition:'Good',shared:6,loc:'South Building'},
  {name:'Lavalier Microphone Kit',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Lavalier_mikrofon.jpg?width=900',condition:'Excellent',shared:8,loc:'Design & Media Center'},
@@ -328,7 +332,13 @@ const gallerySets=[
  ['https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=85','https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=85','https://images.unsplash.com/photo-1524578271613-d550eacf6090?auto=format&fit=crop&w=1200&q=85']
 ];
 // Keep each carousel strictly tied to its own listing—three product-focused views, never another item's photo.
-items.forEach(item=>item.gallery=[item.img,item.img,item.img]);
+items.forEach(item=>{const extra={"Photography Lighting Kit": ["https://commons.wikimedia.org/wiki/Special:FilePath/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit.JPG?width=900"], "Portable 1TB SSD Drive": ["https://commons.wikimedia.org/wiki/Special:FilePath/Sandisk_extreme_portable_ssd.jpg?width=900", "https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Extreme_Portable_SSD_1_TB_-_rear_view_with_cable.jpg?width=900"], "Portable Bluetooth Speaker": ["https://commons.wikimedia.org/wiki/Special:FilePath/Vooni_Splash_Speaker_HR686-2180.jpg?width=900"]}[item.name]||[];const g=[item.img,...extra];const z=[null,...extra.map(()=>null)];
+ const ZOOMS=[{s:1.75,x:'30%',y:'32%'},{s:1.75,x:'72%',y:'68%'},{s:2.2,x:'50%',y:'50%'}];let zi=0;
+ while(g.length<3){g.push(item.img);z.push(ZOOMS[zi++%ZOOMS.length])}
+ item.gallery=g;item.views=z});
+// each arrow click shows another view: a different photo where one exists, otherwise a close-up crop of the same photo
+function applyView(item,n){const im=modal.querySelector('#modal-gallery-image');if(!im)return;const v=item.views&&item.views[n];im.style.transformOrigin=v?`${v.x} ${v.y}`:'50% 50%';im.style.setProperty('transform',v?`scale(${v.s})`:'scale(1)','important');const c=modal.querySelector('.gallery-count');if(c)c.textContent=`${n+1} / ${item.gallery.length}`}
+
 function card(i){return `<article class="item" onclick="openItem(${items.indexOf(i)})"><div class="item-img"><img src="${i.img}" alt="${i.name}"><span class="tag">AVAILABLE</span></div><div class="item-info"><div class="item-top"><h3>${i.name}</h3><span class="small">${i.condition}</span></div><p class="small">${i.cat} · ${i.loc}</p><div class="shared">↻ SHARED ${i.shared} TIMES · GIVE IT ANOTHER USE</div></div></article>`}
 document.getElementById('feature-grid').innerHTML=items.slice(0,3).map(card).join('');document.getElementById('explore-grid').innerHTML=items.map(card).join('');
 function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('.navlinks button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');let map={home:0,explore:1,share:2,impact:3,myloop:4};if(map[id]!==undefined)document.querySelectorAll('.navlinks button')[map[id]].classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
@@ -562,6 +572,10 @@ setTimeout(tick,1200);
 })();
 
 // real photos are hotlinked; if one fails to load, fall back to the local illustration
-const IMG_FALLBACK={"https://commons.wikimedia.org/wiki/Special:FilePath/Lavalier_mikrofon.jpg?width=900": "items/lavalier-mic.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Pantone_hg.jpg?width=900": "items/color-guide.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Led_Lights_Panel.jpg?width=900": "items/light-pad.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Tripod_easel.jpg?width=900": "items/easel.svg","https://commons.wikimedia.org/wiki/Special:FilePath/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_%282%29.jpg?width=900":"items/light-pad.svg","https://commons.wikimedia.org/wiki/Special:FilePath/Sennheiser_HD_598_over-ear_headphones_%2831514940057%29.jpg?width=900": "items/headphones.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Charge_4_1v2.jpg?width=900": "items/speaker.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Extreme_Portable_SSD_-_1TB%2C_USB-C_%2841036158305%29.jpg?width=900": "items/portable-ssd.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Stanley-Hot-Glue-Gun-GR35K.jpg?width=900": "items/glue-gun.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Set_of_watercolor_paints_-_Ariel_Waldman.jpg?width=900": "items/watercolor-set.svg"};
+const IMG_FALLBACK={"https://commons.wikimedia.org/wiki/Special:FilePath/Lavalier_mikrofon.jpg?width=900": "items/lavalier-mic.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Pantone_hg.jpg?width=900": "items/color-guide.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Led_Lights_Panel.jpg?width=900": "items/light-pad.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Tripod_easel.jpg?width=900": "items/easel.svg","https://commons.wikimedia.org/wiki/Special:FilePath/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_%282%29.jpg?width=900":"items/light-pad.svg","https://commons.wikimedia.org/wiki/Special:FilePath/Sennheiser_HD_598_over-ear_headphones_%2831514940057%29.jpg?width=900": "items/headphones.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Vooni_Splash_Speaker_HR686-2179.jpg?width=900": "items/speaker.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Extreme_Portable_SSD_-_1TB%2C_USB-C_%2841036158305%29.jpg?width=900": "items/portable-ssd.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Stanley-Hot-Glue-Gun-GR35K.jpg?width=900": "items/glue-gun.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Set_of_watercolor_paints_-_Ariel_Waldman.jpg?width=900": "items/watercolor-set.svg"};
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const k=Object.keys(IMG_FALLBACK).find(x=>t.src===x||t.src.startsWith(x.split('?')[0]));if(k){t.src=IMG_FALLBACK[k]}}},true);
+
+// multi-view gallery (must load after the other openItem wrappers)
+const _openItemMV=openItem;openItem=function(index){_openItemMV(index);const i=items[index];modal.dataset.image=0;const ctr=modal.querySelector('.modal-gallery-controls');if(ctr&&!ctr.querySelector('.gallery-count')){const c=document.createElement('span');c.className='gallery-count';ctr.insertBefore(c,ctr.children[1])}applyView(i,0)};
+changeModalImage=function(index,direction){const i=items[index],image=modal.querySelector('#modal-gallery-image');const next=(Number(modal.dataset.image||0)+direction+i.gallery.length)%i.gallery.length;image.classList.add('gallery-changing');setTimeout(()=>{image.src=i.gallery[next];image.alt=`${i.name}, view ${next+1}`;modal.dataset.image=next;applyView(i,next);image.classList.remove('gallery-changing')},180)};
 </script></body></html>
