@@ -266,6 +266,11 @@
 .makeit-q{height:44px;min-height:0;white-space:nowrap;overflow:visible}
 .makeit-word{display:inline-block;min-width:.5em;height:1.2em;vertical-align:top}
 @media(max-width:900px){.hero{height:auto;overflow:visible}.hero-art{height:360px}.makeit-q{height:auto;min-height:86px;white-space:normal}}
+
+/* item popup: photo always fills the same panel, so popup size never depends on the photo's shape */
+.modal-card .modal-gallery{min-height:430px}
+.modal-card .modal-gallery>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover;object-position:center 35%}
+@media(max-width:800px){.modal-card .modal-gallery{min-height:300px}}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
@@ -300,17 +305,17 @@ const items=[
  {name:'Self-healing Cutting Mat',cat:'Art Supplies',img:'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=700&q=80',condition:'Great',shared:16,loc:'South Building'},
  {name:'Wacom Drawing Tablet',cat:'Electronics',img:'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=700&q=80',condition:'Excellent',shared:6,loc:'Tower Building'},
  {name:'Portable Projector',cat:'Electronics',img:'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=700&q=80',condition:'Good',shared:9,loc:'DMC'},
- {name:'Photography Lighting Kit',cat:'Studio Equipment',img:'https://commons.wikimedia.org/wiki/Special:FilePath/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit.JPG?width=900',condition:'Excellent',shared:11,loc:'Tower Building'},
+ {name:'Photography Lighting Kit',cat:'Studio Equipment',img:'https://commons.wikimedia.org/wiki/Special:FilePath/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_%282%29.jpg?width=900',condition:'Excellent',shared:11,loc:'Tower Building'},
  {name:'Designing Brand Identity',cat:'Books',img:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=80',condition:'Like new',shared:5,loc:'Library pickup'},
  {name:'Woodworking Hand Tool Set',cat:'Tools',img:'tool-hand-tools.jpg',condition:'Excellent',shared:4,loc:'South Building'},
  {name:'Professional T-Square Drafting Ruler',cat:'Tools',img:'tool-t-square.jpg',condition:'Good',shared:7,loc:'Design & Media Center'},
  {name:'Over-Ear Headphones',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Sennheiser_HD_598_over-ear_headphones_%2831514940057%29.jpg?width=900',condition:'Great',shared:9,loc:'Design & Media Center'},
  {name:'Portable Bluetooth Speaker',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Charge_4_1v2.jpg?width=900',condition:'Good',shared:12,loc:'Tower Building'},
- {name:'LED Light Pad',cat:'Studio Equipment',img:'items/light-pad.svg',condition:'Excellent',shared:5,loc:'Design & Media Center'},
- {name:'Tabletop Easel',cat:'Studio Equipment',img:'items/easel.svg',condition:'Good',shared:6,loc:'South Building'},
- {name:'Lavalier Microphone Kit',cat:'Electronics',img:'items/lavalier-mic.svg',condition:'Excellent',shared:8,loc:'Design & Media Center'},
+ {name:'LED Light Panel',cat:'Studio Equipment',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Led_Lights_Panel.jpg?width=900',condition:'Excellent',shared:5,loc:'Design & Media Center'},
+ {name:'Artist Tripod Easel',cat:'Studio Equipment',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Tripod_easel.jpg?width=900',condition:'Good',shared:6,loc:'South Building'},
+ {name:'Lavalier Microphone Kit',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Lavalier_mikrofon.jpg?width=900',condition:'Excellent',shared:8,loc:'Design & Media Center'},
  {name:'Watercolor Travel Set',cat:'Art Supplies',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Set_of_watercolor_paints_-_Ariel_Waldman.jpg?width=900',condition:'Good',shared:11,loc:'South Building'},
- {name:'Color Formula Guide',cat:'Books',img:'items/color-guide.svg',condition:'Like new',shared:4,loc:'Library pickup'},
+ {name:'Color Formula Guide',cat:'Books',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Pantone_hg.jpg?width=900',condition:'Like new',shared:4,loc:'Library pickup'},
  {name:'Hot Glue Gun',cat:'Tools',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Stanley-Hot-Glue-Gun-GR35K.jpg?width=900',condition:'Great',shared:10,loc:'South Building'},
  {name:'Portable 1TB SSD Drive',cat:'Electronics',img:'https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Extreme_Portable_SSD_-_1TB%2C_USB-C_%2841036158305%29.jpg?width=900',condition:'Excellent',shared:7,loc:'Library pickup'}];
 const gallerySets=[
@@ -557,6 +562,6 @@ setTimeout(tick,1200);
 })();
 
 // real photos are hotlinked; if one fails to load, fall back to the local illustration
-const IMG_FALLBACK={"https://commons.wikimedia.org/wiki/Special:FilePath/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit.JPG?width=900":"items/light-pad.svg","https://commons.wikimedia.org/wiki/Special:FilePath/Sennheiser_HD_598_over-ear_headphones_%2831514940057%29.jpg?width=900": "items/headphones.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Charge_4_1v2.jpg?width=900": "items/speaker.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Extreme_Portable_SSD_-_1TB%2C_USB-C_%2841036158305%29.jpg?width=900": "items/portable-ssd.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Stanley-Hot-Glue-Gun-GR35K.jpg?width=900": "items/glue-gun.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Set_of_watercolor_paints_-_Ariel_Waldman.jpg?width=900": "items/watercolor-set.svg"};
+const IMG_FALLBACK={"https://commons.wikimedia.org/wiki/Special:FilePath/Lavalier_mikrofon.jpg?width=900": "items/lavalier-mic.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Pantone_hg.jpg?width=900": "items/color-guide.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Led_Lights_Panel.jpg?width=900": "items/light-pad.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Tripod_easel.jpg?width=900": "items/easel.svg","https://commons.wikimedia.org/wiki/Special:FilePath/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_%282%29.jpg?width=900":"items/light-pad.svg","https://commons.wikimedia.org/wiki/Special:FilePath/Sennheiser_HD_598_over-ear_headphones_%2831514940057%29.jpg?width=900": "items/headphones.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Charge_4_1v2.jpg?width=900": "items/speaker.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Extreme_Portable_SSD_-_1TB%2C_USB-C_%2841036158305%29.jpg?width=900": "items/portable-ssd.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Stanley-Hot-Glue-Gun-GR35K.jpg?width=900": "items/glue-gun.svg", "https://commons.wikimedia.org/wiki/Special:FilePath/Set_of_watercolor_paints_-_Ariel_Waldman.jpg?width=900": "items/watercolor-set.svg"};
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const k=Object.keys(IMG_FALLBACK).find(x=>t.src===x||t.src.startsWith(x.split('?')[0]));if(k){t.src=IMG_FALLBACK[k]}}},true);
 </script></body></html>
