@@ -801,18 +801,18 @@ const SPACES={
  paint:{n:'Open Painting Studio',w:'Tower Building · 5th floor',h:'Daily until 10 pm',d:'North light, easels and wall space',img:IMG.paint}};
 const PEOPLE={
  maya:{n:'Maya R.',r:'Risograph and zine printing',tag:'Alumni',s:'MFA Printmaking'},
- riso:{n:'Open Press Collective',r:'Shared riso and letterpress studio',tag:'Local studio',s:'Boston area'},
+ riso:{n:'Priya N.',r:'Riso and letterpress printing',tag:'Independent artist',s:'Open Press, Boston'},
  dev:{n:'Dev S.',r:'Studio lighting 101',tag:'MassArt student',s:'BFA Photography'},
- fortpoint:{n:'Fort Point Photo Co-op',r:'Darkroom time and group shoots',tag:'Local studio',s:'Boston area'},
+ fortpoint:{n:'Luca B.',r:'Darkroom time and group shoots',tag:'Independent artist',s:'Fort Point'},
  ana:{n:'Ana C.',r:'Location sound and mixing',tag:'Alumni',s:'Sound design'},
- emerson:{n:'Neighbouring film lab',r:'Cross-campus equipment swaps',tag:'University',s:'Partner school'},
+ emerson:{n:'Elena W.',r:'Cross-campus equipment swaps',tag:'University',s:'Partner school'},
  noor:{n:'Noor A.',r:'Poster and type critique',tag:'MassArt student',s:'BFA Graphic Design'},
- shop:{n:'Wood shop steward',r:'Safety orientation and joinery tips',tag:'MassArt staff',s:'South Building'},
- somer:{n:'Makerspace member',r:'Larger tools and shared bench time',tag:'Independent artist',s:'Somerville'},
+ shop:{n:'Theo D.',r:'Safety orientation and joinery tips',tag:'MassArt staff',s:'South Building'},
+ somer:{n:'Victor S.',r:'Larger tools and shared bench time',tag:'Independent artist',s:'Somerville'},
  sam:{n:'Sam T.',r:'Figure drawing and watercolor',tag:'Alumni',s:'BFA Illustration'},
- gallery:{n:'Illustrator network',r:'Portfolio reviews and swaps',tag:'Independent artist',s:'Greater Boston'},
+ gallery:{n:'Ines M.',r:'Portfolio reviews and swaps',tag:'Independent artist',s:'Greater Boston'},
  jordan:{n:'Jordan K.',r:'Glaze testing and wheel throwing',tag:'MassArt student',s:'BFA Ceramics'},
- clayco:{n:'Neighbourhood clay co-op',r:'Kiln firing access',tag:'Local studio',s:'Boston area'}};
+ clayco:{n:'Hana L.',r:'Kiln firing access',tag:'Independent artist',s:'Boston area'}};
 const PROJECTS=[
  {k:'zine',t:'Zine or booklet',kw:['zine','booklet','book','publication','magazine','fanzine','comic','folio'],tip:'Fold, cut and bind. Most zines come together in a weekend.',items:['Self-healing Cutting Mat','Professional T-Square Drafting Ruler','Color Formula Guide','Designing Brand Identity'],sp:['print','fab'],pp:['maya','riso']},
  {k:'photo',t:'Photo shoot',kw:['photo','shoot','portrait','camera','photograph','lookbook','headshot','fashion'],tip:'Light first, then the camera. Book the studio before the gear.',items:['Canon EOS 80D DSLR','Manfrotto Tripod','Photography Lighting Kit','LED Light Panel'],sp:['photo'],pp:['dev','fortpoint']},
@@ -861,7 +861,7 @@ window.openPassport=function(idx){modal.innerHTML=passportHTML(idx);modal.classL
 function matchProject(q){q=q.toLowerCase();let best=null,sc=0;PROJECTS.forEach(p=>{let s=0;p.kw.forEach(w=>{if(q.includes(w))s+=w.length>3?2:1});if(q.includes(p.k))s+=1;if(s>sc){sc=s;best=p}});return best}
 function itemCard(n){const i=itemIdx(n);if(i<0)return '';const it=items[i];return `<button class="kit-item" onclick="openItem(${i})"><div class="kit-thumb"><img src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()"></div><span><b>${esc(it.name)}</b><small>${esc(it.cat)} · ${esc(it.loc)}</small></span><i>→</i></button>`}
 function spaceCard(k){const s=SPACES[k];return `<div class="kit-space">${ph(s.img,s.n)}<div><b>${s.n}</b><small>${s.w}</small><small>${s.h}</small><button class="mini" data-book="${k}">Book a slot</button></div></div>`}
-function personCard(k){const p=PEOPLE[k];return `<div class="kit-person"><span class="av">${p.n[0]}</span><div><b>${p.n}</b><small>${p.r}</small><em>${p.tag}</em><button class="mini" data-ask="${k}">Ask for help</button></div></div>`}
+const avc=k=>['#ffd34d','#2fb3ff','#ff8a5c','#7fd1a8','#c9b6ff','#ffb3c7'][Object.keys(PEOPLE).indexOf(k)%6];function personCard(k){const p=PEOPLE[k];return `<div class="kit-person"><span class="av" style="background:${avc(k)}">${p.n[0]}</span><div><b>${p.n}</b><small>${p.r}</small><em>${p.tag}</em><button class="mini" data-ask="${k}">Ask for help</button></div></div>`}
 let lastKit=null;
 function renderKit(q){const out=$('#proj-result');if(!q.trim()){toast('Tell us what you want to create first.');return}
  const p=matchProject(q)||PROJECTS[3],exact=!!matchProject(q);lastKit={p,q};
@@ -988,7 +988,7 @@ function buildCommunity(){const g=$('#net-grid');if(!g||g.children.length)return
 window.setContribMode=m=>setMode(m);
 function buildSpaces(){const sp=$('#sp-spaces');if(!sp||sp.children.length)return;
  sp.innerHTML=Object.entries(SPACES).map(([k,s])=>`<article class="space-card">${ph(s.img,s.n,'sp-ph')}<div class="sp-body"><h3>${s.n}</h3><small>${s.w}</small><p>${s.d}</p><div class="sp-foot"><span>${s.h}</span><button class="button light" data-book="${k}">Book a slot</button></div></div></article>`).join('');
- $('#sp-skills').innerHTML=Object.entries(PEOPLE).map(([k,p])=>`<article class="skill-card"><span class="av">${p.n[0]}</span><div><h3>${p.n}</h3><p>${p.r}</p><div class="sk-meta"><em>${p.tag}</em><small>${p.s}</small></div><button class="button light" data-session="${k}">Request a session</button></div></article>`).join('');
+ $('#sp-skills').innerHTML=Object.entries(PEOPLE).map(([k,p])=>`<article class="skill-card"><span class="av" style="background:${avc(k)}">${p.n[0]}</span><div><h3>${p.n}</h3><p>${p.r}</p><div class="sk-meta"><em>${p.tag}</em><small>${p.s}</small></div><button class="button light" data-session="${k}">Request a session</button></div></article>`).join('');
  $$('#sp-tabs button').forEach(b=>b.onclick=()=>{$$('#sp-tabs button').forEach(x=>x.classList.toggle('active',x===b));$('#sp-spaces').hidden=b.dataset.t!=='spaces';$('#sp-skills').hidden=b.dataset.t!=='skills'})}
 function impactExtras(){const imp=$('#impact');if(!imp||$('#hold-split'))return;
  const sec=document.createElement('div');sec.className='section';sec.id='hold-split';
