@@ -852,12 +852,12 @@ window.openPassport=function(idx){modal.innerHTML=passportHTML(idx);modal.classL
 function matchProject(q){q=q.toLowerCase();let best=null,sc=0;PROJECTS.forEach(p=>{let s=0;p.kw.forEach(w=>{if(q.includes(w))s+=w.length>3?2:1});if(q.includes(p.k))s+=1;if(s>sc){sc=s;best=p}});return best}
 function itemCard(n){const i=itemIdx(n);if(i<0)return '';const it=items[i];return `<button class="kit-item" onclick="openItem(${i})"><div class="kit-thumb"><img src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()"></div><span><b>${esc(it.name)}</b><small>${esc(it.cat)} · ${esc(it.loc)}</small></span><i>→</i></button>`}
 function spaceCard(k){const s=SPACES[k];return `<div class="kit-space">${ph(s.img,s.n)}<div><b>${s.n}</b><small>${s.w}</small><small>${s.h}</small><button class="mini" data-toast="Slot requested for ${esc(s.n)}.">Book a slot</button></div></div>`}
-function personCard(k){const p=PEOPLE[k];return `<div class="kit-person"><span class="av">${p.n[0]}</span><div><b>${p.n}</b><small>${p.r}</small><em>${p.tag}</em><button class="mini" data-toast="Message sent to ${esc(p.n)}.">Ask for help</button></div></div>`}
+function personCard(k){const p=PEOPLE[k];return `<div class="kit-person"><span class="av">${p.n[0]}</span><div><b>${p.n}</b><small>${p.r}</small><em>${p.tag}</em><button class="mini" data-ask="${k}">Ask for help</button></div></div>`}
 let lastKit=null;
 function renderKit(q){const out=$('#proj-result');if(!q.trim()){toast('Tell us what you want to create first.');return}
  const p=matchProject(q)||PROJECTS[3],exact=!!matchProject(q);lastKit={p,q};
  out.innerHTML=`<div class="kit-head"><div><div class="eyebrow">Your project kit</div><h2>${exact?esc(p.t):'A starter kit'}</h2><p>${exact?esc(p.tip):'We could not match your idea exactly, so here is a versatile starter kit. Try words like zine, film or prototype.'}</p></div><div class="kit-actions"><button class="button dark" id="kit-save">Add whole kit →</button></div></div>
- <div class="kit-cols"><div class="kit-col"><h3><span>01</span>Tools &amp; materials</h3>${p.items.map(itemCard).join('')}</div><div class="kit-col"><h3><span>02</span>Spaces</h3>${p.sp.map(spaceCard).join('')}</div><div class="kit-col"><h3><span>03</span>People &amp; skills</h3>${p.pp.map(personCard).join('')}</div></div><div class="proto-tag" style="margin-top:14px">Prototype examples of spaces, people and partners</div>`;
+ <div class="kit-cols"><div class="kit-col"><h3><span>01</span>Tools &amp; materials</h3>${p.items.map(itemCard).join('')}</div><div class="kit-col"><h3><span>02</span>Spaces</h3>${p.sp.map(spaceCard).join('')}</div><div class="kit-col"><h3><span>03</span>People &amp; skills</h3>${p.pp.map(personCard).join('')}</div></div>`;
  out.hidden=false;out.classList.remove('in');void out.offsetWidth;out.classList.add('in');
  $('#kit-save').onclick=()=>{const list=store.get('rs-projects',[]);list.unshift({t:p.t,q:q,items:p.items,when:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});store.set('rs-projects',list.slice(0,6));bumpCart(p.items.length);toast(`${p.items.length} resources added to your project.`);renderJourney()};
  setTimeout(()=>out.scrollIntoView({behavior:'smooth',block:'start'}),60)}
@@ -871,6 +871,19 @@ function buildProjectUI(){const head=$('#explore .pagehead');if(!head||$('#proj-
  $('#proj-form').onsubmit=e=>{e.preventDefault();renderKit($('#proj-q').value)};
  $$('.proj-chips .chip',b).forEach(c=>c.onclick=()=>{$('#proj-q').value=c.dataset.q;$$('.proj-chips .chip',b).forEach(x=>x.classList.toggle('selected',x===c));renderKit(c.dataset.q)})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast)});
+/* ---------- Ask for help popup ---------- */
+window.openAskModal=function(k){const p=PEOPLE[k];if(!p)return;const topic=(lastKit&&lastKit.q)?lastKit.q.trim():'';
+ modal.innerHTML=`<div class="modal-card share-modal ask-card" style="grid-template-columns:1fr;width:min(560px,100%)"><div class="modal-info" style="padding:44px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button>
+ <div style="display:flex;gap:16px;align-items:center;margin-bottom:18px"><span class="av" style="flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--yellow);border:1px solid var(--ink);font-weight:800;font-size:24px">${esc(p.n[0])}</span><div><div class="eyebrow">Ask for help</div><h2 style="margin:4px 0 0;font-size:28px;line-height:1.1">Message ${esc(p.n)}</h2></div></div>
+ <p class="lead" style="font-size:15px;margin:0 0 18px;text-align:left;max-width:none">${esc(p.r)} · ${esc(p.tag)}. Keep it short and friendly. Say what you’re making and what you need.</p>
+ <div class="field"><label for="ask-msg">Your message</label><textarea id="ask-msg" rows="4" maxlength="280" placeholder="Hi ${esc(p.n.split(' ')[0])}, I'm working on ${esc(topic||'a new project')} and could use a little guidance…"></textarea><small id="ask-count" style="display:block;text-align:right;font-family:'DM Mono',monospace;font-size:11px;color:var(--green);margin-top:6px">0 / 280</small></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="button light" style="flex:1;margin-top:6px" onclick="closeItem()">Cancel</button><button class="button dark" id="ask-send" style="flex:2;margin-top:6px">Send message →</button></div></div></div>`;
+ modal.classList.add('open');document.body.style.overflow='hidden';
+ const ta=document.getElementById('ask-msg'),ct=document.getElementById('ask-count');
+ ta.oninput=()=>{ct.textContent=ta.value.length+' / 280'};setTimeout(()=>ta.focus(),120);
+ document.getElementById('ask-send').onclick=()=>{if(!ta.value.trim()){ta.focus();toast('Write a quick note first.');return}
+  modal.innerHTML=`<div class="modal-card" style="grid-template-columns:1fr;width:min(560px,100%)"><div class="modal-info" style="text-align:center;padding:64px 44px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button><img class="reshare-mark" src="reshare-mark.svg" alt="" style="margin:0 auto 25px"><div class="eyebrow">MESSAGE SENT</div><h2>${esc(p.n)}<br>will be in touch.</h2><p class="lead" style="font-size:16px;margin:auto">Thanks for asking. Sharing skills keeps creativity moving.</p><button class="button dark" onclick="closeItem()">Back to my kit →</button></div></div>`}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a)openAskModal(a.dataset.ask)});
 window.startProject=function(q){go('explore');setTimeout(()=>{const i=$('#proj-q');if(i){i.value=q||'';i.focus();if(q)renderKit(q)}},60)};
 
 /* ---------- Contribute (ownership-free membership) ---------- */
