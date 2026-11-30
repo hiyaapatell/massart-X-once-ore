@@ -907,6 +907,27 @@ window.openBookModal=function(k){const sp=SPACES[k];if(!sp)return;const d=new Da
   const pretty=new Date(dt+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
   modal.innerHTML=`<div class="modal-card" style="grid-template-columns:1fr;width:min(560px,100%)"><div class="modal-info" style="text-align:center;padding:64px 44px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button><img class="reshare-mark" src="reshare-mark.svg" alt="" style="margin:0 auto 25px"><div class="eyebrow">SLOT BOOKED</div><h2>${esc(sp.n)}<br>is yours.</h2><p class="lead" style="font-size:16px;margin:auto">${esc(pretty)} · ${esc(pick)}</p><button class="button dark" onclick="closeItem()">Done →</button></div></div>`}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-book]');if(a)openBookModal(a.dataset.book)});
+/* ---------- Join network popup ---------- */
+window.openNetModal=function(i){const n=NET[i];if(!n)return;let want='';
+ modal.innerHTML=`<div class="modal-card share-modal" style="grid-template-columns:1fr;width:min(520px,100%)"><div class="modal-info" style="padding:0"><button class="modal-close" onclick="closeItem()" aria-label="Close" style="z-index:2">×</button>
+ <div style="height:150px;overflow:hidden"><img src="${esc(n.img)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+ <div style="padding:28px 36px 36px"><div class="eyebrow">Join the network</div><h2 style="margin:6px 0 10px;font-size:28px;line-height:1.1">${esc(n.t)}</h2>
+ <div class="net-tags" style="margin-bottom:18px"><span>${n.g}</span><span>${n.a}</span></div>
+ <div class="field"><label for="nj-name">Name *</label><input id="nj-name" autocomplete="name" placeholder="Your name"></div>
+ <div class="field"><label for="nj-email">Email *</label><input id="nj-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+ <div class="field"><label>I want to * </label><div id="nj-want" style="display:flex;gap:8px;flex-wrap:wrap">${['Borrow','Share','Both'].map(t=>`<button type="button" class="chip" data-t="${t}">${t}</button>`).join('')}</div></div>
+ <button class="button dark" id="nj-send" style="margin-top:4px">Join →</button></div></div></div>`;
+ modal.classList.add('open');document.body.style.overflow='hidden';
+ const g=id=>document.getElementById(id);
+ g('nj-want').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;want=b.dataset.t;g('nj-want').querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b))};
+ g('nj-send').onclick=()=>{const nm=g('nj-name').value.trim(),em=g('nj-email').value.trim();
+  if(!nm){g('nj-name').focus();toast('Add your name.');return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){g('nj-email').focus();toast('Add a valid email.');return}
+  if(!want){toast('Choose borrow, share or both.');return}
+  modal.innerHTML=`<div class="modal-card" style="grid-template-columns:1fr;width:min(520px,100%)"><div class="modal-info" style="text-align:center;padding:64px 44px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button><img class="reshare-mark" src="reshare-mark.svg" alt="" style="margin:0 auto 25px"><div class="eyebrow">YOU’RE IN</div><h2>Welcome,<br>${esc(nm.split(' ')[0])}.</h2><p class="lead" style="font-size:16px;margin:auto">We’ll email you next steps.</p><button class="button dark" onclick="closeItem()">Done →</button></div></div>`}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-net]');if(a)openNetModal(+a.dataset.net)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=e.target.closest&&e.target.closest('[data-net]');if(a)openNetModal(+a.dataset.net)}});
+
 
 window.startProject=function(q){go('explore');setTimeout(()=>{const i=$('#proj-q');if(i){i.value=q||'';i.focus();if(q)renderKit(q)}},60)};
 
@@ -928,7 +949,7 @@ window.showShareSuccess=function(){_sss();const s=$('#share-success');if(!s)retu
 
 /* ---------- Community + Skills & Spaces + impact extras ---------- */
 function buildCommunity(){const g=$('#net-grid');if(!g||g.children.length)return;
- g.innerHTML=NET.map(n=>`<article class="net-card">${ph(n.img,n.t,'net-ph')}<div class="net-body"><h3>${n.t}</h3><p>${n.d}</p><div class="net-tags"><span>${n.g}</span><span>${n.a}</span></div></div></article>`).join('');
+ g.innerHTML=NET.map((n,ni)=>`<article class="net-card" data-net="${ni}" tabindex="0" role="button" style="cursor:pointer">${ph(n.img,n.t,'net-ph')}<div class="net-body"><h3>${n.t}</h3><p>${n.d}</p><div class="net-tags"><span>${n.g}</span><span>${n.a}</span></div></div></article>`).join('');
  $('#legacy-grid').innerHTML=LEG.map(l=>{const i=itemIdx(l.item);return `<button class="legacy-card" onclick="openPassport(${i})">${ph(l.img,l.t,'leg-ph')}<span class="leg-body"><b>${esc(l.t)}</b><small>${esc(l.m)}</small><em>Made with ${esc(l.item)} →</em></span></button>`}).join('');
  $('#mode-summary').innerHTML=Object.entries(MODES).map(([k,m],i)=>`<div class="ms"><span class="mode-n">0${i+1}</span><h3>${m.t}</h3><p>${m.d}</p><button class="button light" onclick="go('share');setTimeout(()=>setContribMode('${k}'),80)">Contribute this way</button></div>`).join('')}
 window.setContribMode=m=>setMode(m);
