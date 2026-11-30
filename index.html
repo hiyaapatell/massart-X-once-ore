@@ -275,16 +275,196 @@
 .modal-gallery>img{transition:opacity .28s ease,transform .6s cubic-bezier(.16,1,.3,1)!important}
 .modal-gallery>img.gallery-changing{opacity:0}
 .gallery-count{font:700 11px 'DM Mono',monospace;letter-spacing:.1em;color:#fff;background:rgba(16,18,20,.55);padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* ===== ReShare v2 ===== */
+.proto-tag{display:inline-block;font:700 10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#8a5a00;background:#fff3cf;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.impact .proto-tag{margin-top:16px;background:rgba(255,211,77,.18);color:var(--yellow)}
+.rs-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:4000;background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;font-size:14px;pointer-events:none;max-width:calc(100vw - 32px);transition:.4s var(--ease)}
+.rs-toast.show{opacity:1;transform:translate(-50%,0)}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#e3eee7,#fbe8c6)}
+.ph:before{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font:700 11px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.ph img{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover;display:block;z-index:1;border-radius:0}
+.mini{margin-top:8px;border:1px solid var(--ink);background:#fff;border-radius:10px;padding:7px 12px;font:800 12px Inter,sans-serif;cursor:pointer;transition:.25s var(--ease)}
+.mini:hover{background:var(--yellow);transform:translateY(-2px)}
+.av{flex:none;width:44px;height:44px;border-radius:12px;background:var(--yellow);border:1px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:18px}
+
+/* nav: seven links must fit */
+.shell .nav .navlinks button{padding-left:13px!important;padding-right:13px!important;font-size:13px!important;white-space:nowrap}
+@media(max-width:1380px){.nav .massart{display:none!important}}
+@media(max-width:1180px){.shell .nav .navlinks button{padding-left:9px!important;padding-right:9px!important;font-size:12px!important}}
+
+/* hero line */
+.makeit-q{cursor:pointer;display:flex;align-items:baseline;gap:0;flex-wrap:nowrap}
+.makeit-go{margin-left:14px;font-size:.8em;color:var(--green);transition:transform .35s var(--ease)}
+.makeit-q:hover .makeit-go{transform:translateX(6px)}
+.makeit-q:focus-visible{outline:2px solid var(--green);outline-offset:6px;border-radius:8px}
+.makeit-lead{margin:0 0 4px;font-size:13px;color:#51534f}
+
+/* home pillars */
+.pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pillar{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;cursor:pointer;transition:transform .4s var(--ease),box-shadow .4s}
+.pillar:hover{transform:translateY(-6px);box-shadow:8px 8px 0 var(--yellow)}
+.pil-ph{height:210px}
+.pil-body{display:grid;gap:8px;padding:22px 24px 26px}
+.pil-body i{font:700 11px 'DM Mono',monospace;color:var(--green);font-style:normal;letter-spacing:.1em}
+.pil-body b{font-size:22px;letter-spacing:-.045em}
+.pil-body small{font-size:14px;line-height:1.55;color:#51534f}
+.pil-body em{font-style:normal;font-weight:800;font-size:13px;margin-top:6px}
+
+/* project builder */
+.proj-builder{background:var(--paper);padding-top:44px!important;padding-bottom:44px!important}
+.proj-form label{display:block;font:800 13px Inter,sans-serif;margin-bottom:10px}
+.proj-row{display:flex;gap:12px;align-items:stretch}
+.proj-row input{flex:1;min-width:0;border:1px solid var(--ink);border-radius:18px;padding:20px 22px;font:500 18px Inter,sans-serif;background:#fff}
+.proj-row input:focus{outline:3px solid var(--blue);outline-offset:2px}
+.proj-row .button{flex:none;white-space:nowrap}
+.proj-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.proj-chips .chip.selected{background:var(--ink)!important;color:#fff!important}
+.proj-result{margin-top:34px;opacity:0;transform:translateY(16px);transition:.6s var(--ease)}
+.proj-result.in{opacity:1;transform:none}
+.kit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.kit-head h2{margin:6px 0 8px;font-size:40px;letter-spacing:-.06em}
+.kit-head p{margin:0;max-width:560px;color:#51534f;line-height:1.55}
+.kit-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.kit-col{display:grid;gap:12px;background:#fff;border:1px solid var(--ink);border-radius:22px;padding:20px}
+.kit-col h3{margin:0 0 4px;font-size:18px;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.kit-col h3 span{font:700 11px 'DM Mono',monospace;color:var(--green)}
+.kit-item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:8px 12px 8px 8px;cursor:pointer;transition:.3s var(--ease)}
+.kit-item:hover{border-color:var(--ink);transform:translateY(-2px);background:#fff}
+.kit-thumb{width:56px;height:56px;border-radius:10px;overflow:hidden;background:#e3eee7}
+.kit-thumb img{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover;display:block}
+.kit-item b,.kit-space b,.kit-person b{display:block;font-size:14px;letter-spacing:-.02em;line-height:1.3}
+.kit-item small,.kit-space small,.kit-person small{display:block;font-size:12px;color:#6a6c68;line-height:1.4}
+.kit-item i{font-style:normal}
+.kit-space{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:10px}
+.kit-space .ph{height:92px;border-radius:10px}
+.kit-person{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px}
+.kit-person em{display:inline-block;margin-top:6px;font:700 10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:#e3eee7;border-radius:8px;padding:4px 8px;font-style:normal}
+.browse-head{padding:50px 7% 6px}
+.browse-head h2{margin:6px 0 0;font-size:34px;letter-spacing:-.06em}
+
+/* contribute modes */
+.mode-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.mode-card{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--ink);border-radius:20px;background:#fff;padding:18px;cursor:pointer;transition:.35s var(--ease)}
+.mode-card:hover{transform:translateY(-4px)}
+.mode-card.on{background:var(--yellow);box-shadow:5px 5px 0 var(--ink)}
+.mode-card b{font-size:16px;letter-spacing:-.03em}
+.mode-card p{margin:0;font-size:13px;line-height:1.45;color:#3d3f3b}
+.mode-card ul{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.5;color:#3d3f3b}
+.mode-n{font:700 11px 'DM Mono',monospace;color:var(--green);letter-spacing:.1em}
+.mode-card.on .mode-n{color:var(--ink)}
+#share .only-lend,#share .only-give,#share .only-care{display:none}
+#share[data-mode=lend] .only-lend,#share[data-mode=give] .only-give,#share[data-mode=care] .only-care{display:grid}
+.check{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;font-size:13px!important;line-height:1.4}
+.check input{width:auto!important;margin-top:2px}
+
+/* community */
+.net-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.net-card{border:1px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.net-ph{height:170px}
+.net-body{padding:20px 22px 24px;display:grid;gap:8px}
+.net-body h3{margin:0;font-size:20px;letter-spacing:-.045em}
+.net-body p{margin:0;font-size:14px;line-height:1.5;color:#51534f}
+.net-tags{display:grid;gap:6px;margin-top:6px}
+.net-tags span{font:700 10px 'DM Mono',monospace;letter-spacing:.05em;text-transform:uppercase;background:#eef3ef;color:var(--green);border-radius:8px;padding:6px 9px}
+.legacy-sec{background:#eeece5}
+.legacy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.legacy-card{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:#fff;border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 8px 26px -12px rgba(16,18,20,.3);transition:.4s var(--ease)}
+.legacy-card:hover{transform:translateY(-6px);box-shadow:0 18px 34px -14px rgba(16,18,20,.4)}
+.leg-ph{height:220px}
+.leg-body{display:grid;gap:4px;padding:16px 20px 20px}
+.leg-body b{font-size:17px;letter-spacing:-.035em}
+.leg-body small{font-size:13px;color:#6a6c68}
+.leg-body em{font-style:normal;font-weight:800;font-size:12px;color:var(--green);margin-top:6px}
+.mode-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ms{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid var(--ink);border-radius:22px;padding:24px;background:#fff}
+.ms h3{margin:0;font-size:20px;letter-spacing:-.045em}.ms p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#51534f}
+
+/* skills & spaces */
+.sp-tabs{margin-bottom:28px}
+.sp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sp-grid[hidden],.sk-grid[hidden]{display:none}
+.space-card{border:1px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.sp-ph{height:190px}
+.sp-body{display:grid;gap:6px;padding:18px 22px 22px}
+.sp-body h3{margin:0;font-size:20px;letter-spacing:-.045em}.sp-body small{color:#6a6c68;font-size:13px}.sp-body p{margin:2px 0 0;font-size:14px;color:#51534f;line-height:1.5}
+.sp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.sp-foot span{font:700 10px 'DM Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
+.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.skill-card{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--ink);border-radius:22px;padding:22px;background:#fff}
+.skill-card h3{margin:0 0 4px;font-size:18px;letter-spacing:-.04em}.skill-card p{margin:0 0 10px;font-size:14px;line-height:1.45;color:#51534f}
+.sk-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sk-meta em{font:700 10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:#e3eee7;border-radius:8px;padding:4px 8px;font-style:normal}
+.sk-meta small{font-size:12px;color:#6a6c68}
+
+/* impact split */
+.split{display:grid;gap:18px;max-width:760px}
+.split-row{display:grid;grid-template-columns:170px minmax(0,1fr) 54px;gap:16px;align-items:center;font-weight:700}
+.split-row b{text-align:right}
+.bar{height:20px;border-radius:10px;background:#e8e6de;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:10px;transition:width 1.2s var(--ease)}
+.bar i.go{width:var(--w)}
+
+/* passport popup */
+.pass-card{width:min(860px,100%)!important}
+.pass h2{margin:6px 0 10px;font-size:40px;letter-spacing:-.06em}
+.pass h3{margin:30px 0 14px;font-size:18px;letter-spacing:-.04em}
+.pass-id{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.pass-id div{background:#eef3ef;border-radius:14px;padding:14px 16px}
+.pass-id small,.pass-stats small{display:block;font:700 10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.pass-id b{font-size:16px;letter-spacing:-.02em}
+.pass-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.pass-stats div{border:1px solid var(--ink);border-radius:14px;padding:14px 16px}
+.pass-stats b{display:block;font-size:30px;letter-spacing:-.06em}
+.pass-tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px dashed #9aa79f;display:grid;gap:16px}
+.pass-tl li{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:start}
+.pass-tl li:before{content:'';position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #fff}
+.pass-tl span{font:700 11px 'DM Mono',monospace;letter-spacing:.06em;color:var(--green);padding-top:2px}
+.pass-tl p{margin:0;font-size:14px;line-height:1.5}
+.pass-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.pass-gal figure{margin:0}
+.pass-gal .ph{height:130px;border-radius:14px}
+.pass-gal figcaption{display:grid;gap:2px;margin-top:8px}.pass-gal figcaption b{font-size:13px;letter-spacing:-.02em;line-height:1.3}.pass-gal figcaption span{font-size:12px;color:#6a6c68}
+.pass-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+/* journey extras + legacy upload */
+.journey-extra{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.jp{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}.jp small{color:#6a6c68}
+.jl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
+.jl figure{margin:0}.jl-ph{height:100px;border-radius:12px}.jl figcaption{display:grid;gap:2px;margin-top:6px}.jl figcaption b{font-size:13px}.jl figcaption small{font-size:11px;color:#6a6c68}
+.legacy-up{margin:0 0 18px;text-align:left}
+.legacy-row{display:grid;grid-template-columns:1fr;gap:10px}
+.legacy-drop{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;border:1.5px dashed #9aa79f;border-radius:14px;background:#fff;padding:12px;cursor:pointer}
+.legacy-drop:hover{border-color:var(--green)}
+.legacy-thumb{width:72px;height:72px;border-radius:12px;background:#eef3ef;display:grid;place-items:center;font-size:26px;color:var(--green);overflow:hidden}
+.legacy-thumb img{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover}
+.legacy-drop strong{display:block;font-size:14px}.legacy-drop p{margin:2px 0 0;font-size:12px;color:#51534f;line-height:1.4}
+.legacy-title{border:1px solid var(--ink);border-radius:12px;padding:12px 14px;font:500 14px Inter,sans-serif;background:#fff}
+
+/* responsive */
+@media(max-width:1000px){.pillar-grid,.net-grid,.legacy-grid,.mode-summary,.sp-grid,.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kit-cols{grid-template-columns:1fr}.journey-extra{grid-template-columns:1fr}}
+@media(max-width:640px){.pillar-grid,.net-grid,.legacy-grid,.mode-summary,.sp-grid,.sk-grid,.mode-pick{grid-template-columns:1fr}.proj-row{flex-direction:column}.pass-id,.pass-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.split-row{grid-template-columns:1fr 44px;gap:8px}.split-row span{grid-column:1/3}.pass-tl li{grid-template-columns:1fr;gap:2px}.kit-head h2{font-size:30px}}
+.mini{display:block}.kit-person em{display:block;width:fit-content}
+
+.proto-tag{white-space:normal}
+@media(max-width:1050px){.shell .nav,.nav{grid-template-columns:auto minmax(0,1fr) auto!important}.nav .navlinks{overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:none;justify-content:flex-start}.nav .navlinks::-webkit-scrollbar{display:none}.nav .nav-search span{display:none}}
+@media(max-width:640px){.tabs{flex-wrap:wrap}.dashboard .tabs button{flex:1 1 40%}.nav .brand .reshare-logo{height:30px}}
+
+@media(max-width:700px){.nav .navlinks{display:flex!important;grid-column:1/-1;grid-row:2;width:100%;margin-top:8px;overflow-x:auto;gap:2px}.nav .navlinks button{flex:none}}
+
+@media(max-width:900px){.cycle,.cycle-rail{max-width:100%!important;overflow:hidden}.cycle-node{flex:0 1 auto!important;min-width:0!important;width:clamp(64px,13vw,112px)!important;height:clamp(64px,13vw,112px)!important}}
+html,body{overflow-x:hidden}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
-  <nav class="nav"><div class="brand" role="link" tabindex="0" aria-label="ReShare home" onclick="go('home');closeItem&&closeItem();window.scrollTo({top:0,behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><img class="reshare-logo" src="reshare-logo.svg" alt="ReShare"><span class="massart"><span>MASSART</span><span>COMMUNITY</span></span></div><div class="navlinks"><button class="active" onclick="go('home')">Home</button><button onclick="go('explore')">Explore</button><button onclick="go('share')">Share an Item</button><button onclick="go('impact')">Our Impact</button><button onclick="go('myloop')">My Once More</button></div><div class="nav-right"><button class="nav-search" onclick="openSearchModal()" aria-label="Search items"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></button><button class="nav-cart" onclick="go('myloop')" aria-label="My borrowed items"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9a1 1 0 0 1 1-1z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="cart-count" data-n="0">0</span></button><button id="profile-trigger" class="profile" aria-label="Open Hiya's profile">HP</button></div></nav>
+  <nav class="nav"><div class="brand" role="link" tabindex="0" aria-label="ReShare home" onclick="go('home');closeItem&&closeItem();window.scrollTo({top:0,behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><img class="reshare-logo" src="reshare-logo.svg" alt="ReShare"><span class="massart"><span>MASSART</span><span>COMMUNITY</span></span></div><div class="navlinks"><button class="active" onclick="go('home')">Home</button><button onclick="go('explore')">Create a Project</button><button onclick="go('share')">Contribute a Resource</button><button onclick="go('impact')">Collective Impact</button><button onclick="go('community')">Creative Community</button><button onclick="go('spaces')">Skills &amp; Spaces</button><button onclick="go('myloop')">My Creative Journey</button></div><div class="nav-right"><button class="nav-search" onclick="openSearchModal()" aria-label="Search items"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></button><button class="nav-cart" onclick="go('myloop')" aria-label="My borrowed items"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9a1 1 0 0 1 1-1z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="cart-count" data-n="0">0</span></button><button id="profile-trigger" class="profile" aria-label="Open Hiya's profile">HP</button></div></nav>
   <aside id="profile-panel" class="profile-panel" aria-label="Hiya's Once More profile"><button class="profile-close" aria-label="Close profile">×</button><div class="profile-top"><div class="profile-avatar">HP</div><div><div class="eyebrow">MassArt maker</div><h3>Hiya Patel</h3></div></div><div class="profile-grid"><div class="profile-metric"><strong>2</strong><span>ITEMS BORROWED<br>RIGHT NOW</span></div><div class="profile-metric"><strong>3</strong><span>ITEMS SHARED<br>WITH OTHERS</span></div><div class="profile-metric"><strong>18</strong><span>REUSES YOUR<br>ITEMS ENABLED</span></div><div class="profile-metric"><strong>5</strong><span>SELF-REPORTED<br>PURCHASES AVOIDED</span></div></div><p class="profile-note">Your next return is due Nov 10. Thanks for keeping creative tools in motion.</p><button class="button dark" onclick="closeProfile();go('myloop')">Open My Once More →</button></aside>
 
-  <section id="home" class="view active"><div class="hero"><div class="hero-copy"><div class="eyebrow">MassArt's sharing platform</div><h1>Good things are meant to <span class="blue">go around.</span></h1><p class="lead">Borrow what you need. Share what you have. Keep resources in use and out of waste.</p><div class="makeit"><div class="makeit-q">I'm making a <span class="makeit-word" id="makeit-word"></span><i class="makeit-caret"></i></div><div class="makeit-tiles" id="makeit-tiles"></div><button class="makeit-share" onclick="go('share')">Have something to give? <b>Share an item →</b></button></div></div><div class="hero-art"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85" alt="Camera equipment in a creative studio"><div class="floating"><strong>268</strong>items currently moving between MassArt makers</div></div></div>
-  <div class="section"><div class="section-head"><div><div class="eyebrow">A better default</div><h2>Why buy when you can borrow?</h2></div></div><div class="compare"><div><div class="eyebrow">Temporary ownership</div><h3>Buy it for one project.</h3><p>Spend more, store more, and let useful materials sit idle when the project is over.</p></div><div><div class="eyebrow">Shared resource</div><h3>Keep it moving.</h3><p>Use what exists, return it when you're done, and make space for the next creative idea.</p><button class="button" onclick="go('share')">List something you have</button></div></div></div>
+  <section id="home" class="view active"><div class="hero"><div class="hero-copy"><div class="eyebrow">A circular creative ecosystem</div><h1>What if creativity didn't require <span class="blue">ownership?</span></h1><p class="lead">ReShare connects makers with tools, materials, spaces and people, so ownership is optional and creativity is open to everyone.</p><div class="makeit"><div class="makeit-q">I'm making a <span class="makeit-word" id="makeit-word"></span><i class="makeit-caret"></i></div><div class="makeit-tiles" id="makeit-tiles"></div><button class="makeit-share" onclick="go('share')">Have something to give? <b>Contribute a resource →</b></button></div></div><div class="hero-art"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85" alt="Camera equipment in a creative studio"><div class="floating"><strong>268</strong>resources in this prototype network</div></div></div>
+  <div class="section pillars"><div class="section-head"><div><div class="eyebrow">A new design question</div><h2>What if creativity didn't require ownership?</h2></div><p class="section-copy">From borrowing objects to enabling creativity. Three ideas change what a sharing platform can be.</p></div><div id="pillar-grid" class="pillar-grid"></div></div>
+  <div class="section"><div class="section-head"><div><div class="eyebrow">A better default</div><h2>Why buy when you can borrow?</h2></div></div><div class="compare"><div><div class="eyebrow">Temporary ownership</div><h3>Buy it for one project.</h3><p>Spend more, store more, and let useful materials sit idle when the project is over.</p></div><div><div class="eyebrow">Shared resource</div><h3>Keep it moving.</h3><p>Use what exists, return it when you're done, and make space for the next creative idea.</p><button class="button" onclick="go('share')">Contribute a resource</button></div></div></div>
   <div class="section"><div class="eyebrow">The circular practice</div><div class="cycle"><div class="cycle-node">Share an item</div><span class="arrow">→</span><div class="cycle-node">Borrow it</div><span class="arrow">→</span><div class="cycle-node">Use it</div><span class="arrow">→</span><div class="cycle-node">Return it</div><span class="arrow">→</span><div class="cycle-node">Share again</div></div></div>
-  <div class="section impact"><div><div class="eyebrow" style="color:var(--yellow)">This semester at MassArt</div><h2>Useful things,<br>still in use.</h2><p>Every completed borrow records a real moment of reuse—not a promise, a practice.</p></div><div class="stats"><div class="stat"><strong>1,284</strong><span>completed borrows</span></div><div class="stat"><strong>268</strong><span>items in circulation</span></div><div class="stat"><strong>76%</strong><span>borrowers reported avoiding a purchase*</span></div><div class="stat"><strong>12.4×</strong><span>average item reuse</span></div></div></div>
+  <div class="section impact"><div><div class="eyebrow" style="color:var(--yellow)">This semester at MassArt</div><h2>Useful things,<br>still in use.</h2><p>Every completed borrow records a real moment of reuse—not a promise, a practice.</p><span class="proto-tag">Illustrative prototype data</span></div><div class="stats"><div class="stat"><strong>1,284</strong><span>completed borrows</span></div><div class="stat"><strong>268</strong><span>items in circulation</span></div><div class="stat"><strong>76%</strong><span>borrowers reported avoiding a purchase*</span></div><div class="stat"><strong>12.4×</strong><span>average item reuse</span></div></div></div>
   <div class="section"><div class="section-head"><div><div class="eyebrow">One more use starts here</div><h2>What can you share next?</h2></div></div><div class="categories"><button class="chip" data-category="Cameras">Cameras</button><button class="chip" data-category="Art Supplies">Art Supplies</button><button class="chip" data-category="Tools">Tools</button><button class="chip" data-category="Electronics">Electronics</button><button class="chip" data-category="Books">Books</button><button class="chip" data-category="Studio Equipment">Studio Equipment</button></div><div id="category-status" class="category-status">CHOOSE A CATEGORY TO BEGIN</div></div>
   <div class="section"><div class="section-head"><div><div class="eyebrow">Ready to borrow</div><h2>Ready for once more.</h2></div><button class="button light" onclick="go('explore')">Explore all items</button></div><div id="feature-grid" class="item-grid"></div></div></section>
 
@@ -296,11 +476,17 @@
 
   <section id="share" class="view"><div class="formwrap"><div class="eyebrow">Extend its life</div><h1 style="font-size:48px;letter-spacing:-.07em;margin:10px 0">Not using it?<br>Give it once more.</h1><p class="lead" style="font-size:15px">Your unused equipment could support someone else's next project.</p><div class="formcard"><div class="formrow"><div class="field"><label>Item name</label><input placeholder="e.g. Wacom Intuos Drawing Tablet"></div><div class="field"><label>Category</label><select><option>Select a category</option><option>Electronics</option><option>Art Supplies</option><option>Tools</option></select></div></div><div class="field"><label>Item photos</label><div style="padding:29px;border:1px dashed #777;text-align:center;background:#fafafa;font-size:13px">＋ Drop photos here or browse files</div></div><div class="field"><label>Description & condition</label><textarea rows="3" placeholder="What should another student know before borrowing?"></textarea></div><div class="formrow"><div class="field"><label>Available from</label><input type="date"></div><div class="field"><label>Pickup location</label><select><option>Choose a pickup spot</option><option>Tower Building</option><option>Design & Media Center</option><option>Student Development</option></select></div></div><div class="field"><label>Borrowing instructions</label><input placeholder="e.g. Please return in the protective case."></div><button class="button light" onclick="alert('Preview is ready. Add photos to see your listing exactly as others will.')">Preview</button> <button class="button dark" onclick="showShareSuccess()">Publish listing →</button></div><div id="share-success" class="success"><img class="reshare-mark" src="reshare-mark.svg" alt=""><h2>Once more, in motion.</h2><p>Your item is now part of the MassArt sharing community.</p><button class="button" onclick="go('myloop')">Go to My Once More</button></div></div></section>
 
-  <section id="myloop" class="view"><div class="dashboard"><div class="eyebrow">Hi, Hiya</div><h1 style="font-size:52px;letter-spacing:-.07em;margin:9px 0 35px">Your Once More</h1><div class="tabs"><button class="active">Borrowing</button><button>Lending</button><button>Requests</button><button>Completed</button></div><div class="dash-grid"><div class="panel"><div class="eyebrow">Active now</div><div class="activity"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=300&q=80" alt="Camera"><div style="flex:1"><strong>Canon EOS 80D DSLR Camera</strong><br><span class="small">Return by Nov 10 · Tower Building</span></div><button class="button" style="padding:9px 11px" onclick="go('return')">Return</button></div><div class="activity"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=300&q=80" alt="Cutting mat"><div><strong>Self-healing Cutting Mat</strong><br><span class="small">Request pending · Listed by Jay</span></div></div></div><div class="panel" style="background:var(--green);color:white"><div class="eyebrow" style="color:var(--yellow)">Your practice, so far</div><h2 style="font-size:28px;letter-spacing:-.05em">Every borrow keeps something useful in circulation.</h2><div class="stats" style="background:#4a806c"><div class="stat" style="background:var(--green)"><strong>7</strong><span>completed borrows</span></div><div class="stat" style="background:var(--green)"><strong>3</strong><span>items shared</span></div><div class="stat" style="background:var(--green)"><strong>18</strong><span>times your items reused</span></div><div class="stat" style="background:var(--green)"><strong>5</strong><span>purchases avoided*</span></div></div><p class="small" style="color:#d5dfda">*Self-reported by borrowers.</p></div></div></div></section>
+  <section id="myloop" class="view"><div class="dashboard"><div class="eyebrow">Hi, Hiya</div><h1 style="font-size:52px;letter-spacing:-.07em;margin:9px 0 35px">My Creative Journey</h1><div class="tabs"><button class="active">Borrowing</button><button>Lending</button><button>Requests</button><button>Completed</button></div><div class="dash-grid"><div class="panel"><div class="eyebrow">Active now</div><div class="activity"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=300&q=80" alt="Camera"><div style="flex:1"><strong>Canon EOS 80D DSLR Camera</strong><br><span class="small">Return by Nov 10 · Tower Building</span></div><button class="button" style="padding:9px 11px" onclick="go('return')">Return</button></div><div class="activity"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=300&q=80" alt="Cutting mat"><div><strong>Self-healing Cutting Mat</strong><br><span class="small">Request pending · Listed by Jay</span></div></div></div><div class="panel" style="background:var(--green);color:white"><div class="eyebrow" style="color:var(--yellow)">Your practice, so far</div><h2 style="font-size:28px;letter-spacing:-.05em">Every borrow keeps something useful in circulation.</h2><div class="stats" style="background:#4a806c"><div class="stat" style="background:var(--green)"><strong>7</strong><span>completed borrows</span></div><div class="stat" style="background:var(--green)"><strong>3</strong><span>items shared</span></div><div class="stat" style="background:var(--green)"><strong>18</strong><span>times your items reused</span></div><div class="stat" style="background:var(--green)"><strong>5</strong><span>purchases avoided*</span></div></div><p class="small" style="color:#d5dfda">*Self-reported by borrowers. Illustrative prototype data.</p></div></div></div></section>
 
   <section id="return" class="view"><div id="return-card" class="return-card"><img class="reshare-mark" src="reshare-mark.svg" alt=""><div class="eyebrow" style="margin-top:17px">Return & reuse</div><h1 style="font-size:42px;letter-spacing:-.07em;margin:10px">Ready for<br>once more?</h1><p class="lead" style="font-size:15px;margin:auto">Confirm that the Canon EOS 80D has been returned in good condition.</p><div class="agreement" style="text-align:left;margin-top:25px"><strong>Return date</strong><br>November 10, 2026<br><br><strong>Condition</strong><br>Same as borrowed · no issues to report</div><p><strong>Did borrowing this item help you avoid purchasing one?</strong></p><div><button class="choice" onclick="selectChoice(this)">Yes</button><button class="choice" onclick="selectChoice(this)">No</button><button class="choice" onclick="selectChoice(this)">Not sure</button></div><button class="button dark" style="margin-top:23px" onclick="showReturnSuccess()">Confirm return →</button></div><div id="return-success" class="success"><img class="reshare-mark" src="reshare-mark.svg" alt=""><h2>Returned. Ready again.</h2><p>The camera is now available for its 13th MassArt project.</p><button class="button" onclick="go('explore')">Explore more items</button></div></section>
 
-  <section id="impact" class="view"><header class="pagehead"><div><div class="eyebrow">Our impact</div><h1>Keep resources moving.</h1></div></header><div class="section impact"><div><div class="eyebrow" style="color:var(--yellow)">The shared record</div><h2>Each return is a new beginning.</h2><p>Once More makes real reuse visible through completed borrows, item histories, and student-reported purchase avoidance.</p></div><div class="stats"><div class="stat"><strong>1,284</strong><span>completed borrowing cycles</span></div><div class="stat"><strong>268</strong><span>items kept in circulation</span></div><div class="stat"><strong>76%</strong><span>reported a purchase avoided*</span></div><div class="stat"><strong>12.4×</strong><span>average reuse per item</span></div></div></div><div class="section"><div class="section-head"><div><div class="eyebrow">What we measure</div><h2>Small actions, honestly counted.</h2></div><p class="section-copy">We track sharing cycles and ask students about purchases avoided. We do not claim unverified carbon savings.</p></div><div class="compare"><div><h3>Visible circulation</h3><p>Item histories make the value of maintenance, borrowing, and returning tangible to the MassArt community.</p></div><div><h3>Student-reported choices</h3><p>After returning, borrowers can say whether sharing helped them avoid buying something new—no assumptions necessary.</p></div></div></div></section>
+  <section id="impact" class="view"><header class="pagehead"><div><div class="eyebrow">Collective impact</div><h1>Keep resources moving.</h1></div></header><div class="section impact"><div><div class="eyebrow" style="color:var(--yellow)">The shared record</div><h2>Each return is a new beginning.</h2><p>Once More makes real reuse visible through completed borrows, item histories, and student-reported purchase avoidance.</p><span class="proto-tag">Illustrative prototype data</span></div><div class="stats"><div class="stat"><strong>1,284</strong><span>completed borrowing cycles</span></div><div class="stat"><strong>268</strong><span>items kept in circulation</span></div><div class="stat"><strong>76%</strong><span>reported a purchase avoided*</span></div><div class="stat"><strong>12.4×</strong><span>average reuse per item</span></div></div></div><div class="section"><div class="section-head"><div><div class="eyebrow">What we measure</div><h2>Small actions, honestly counted.</h2></div><p class="section-copy">We track sharing cycles and ask students about purchases avoided. We do not claim unverified carbon savings.</p></div><div class="compare"><div><h3>Visible circulation</h3><p>Item histories make the value of maintenance, borrowing, and returning tangible to the MassArt community.</p></div><div><h3>Student-reported choices</h3><p>After returning, borrowers can say whether sharing helped them avoid buying something new—no assumptions necessary.</p></div></div></div></section>
+  <section id="community" class="view"><header class="pagehead"><div><div class="eyebrow">Creative community</div><h1>A circular creative economy.</h1></div><p class="section-copy">ReShare starts at MassArt and opens outward: students, alumni, independent artists, neighbouring universities and local studios sharing one resource network.</p></header>
+    <div class="section"><div class="section-head"><div><div class="eyebrow">Who shares here</div><h2>One network, many makers.</h2></div><span class="proto-tag">Prototype concept · example members</span></div><div id="net-grid" class="net-grid"></div></div>
+    <div class="section legacy-sec"><div class="section-head"><div><div class="eyebrow">Creative legacy</div><h2>People share inspiration, not just equipment.</h2></div><p class="section-copy">Every object carries the projects made with it. Open a piece to see the object behind it.</p></div><div id="legacy-grid" class="legacy-grid"></div></div>
+    <div class="section"><div class="section-head"><div><div class="eyebrow">Ownership, rethought</div><h2>Three ways to contribute.</h2></div></div><div id="mode-summary" class="mode-summary"></div></div></section>
+  <section id="spaces" class="view"><header class="pagehead"><div><div class="eyebrow">Skills &amp; spaces</div><h1>Borrow a room. Borrow a skill.</h1></div><p class="section-copy">Equipment is only half of making. Find the studio to work in and the person who can show you how.</p></header>
+    <div class="section"><div class="tabs sp-tabs" id="sp-tabs"><button class="active" data-t="spaces">Spaces</button><button data-t="skills">Skills &amp; mentors</button></div><div id="sp-spaces" class="sp-grid"></div><div id="sp-skills" class="sk-grid" hidden></div></div></section>
   <footer class="footer"><div class="brand" role="link" tabindex="0" aria-label="ReShare home" onclick="go('home');closeItem&&closeItem();window.scrollTo({top:0,behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><img class="reshare-logo" src="reshare-logo.svg" alt="ReShare"></div><span>One item. Many lives.</span><span>Built for the MassArt community</span></footer>
 </main><div id="cursor"></div><div id="cursor-label">OPEN</div><script>
 const items=[
@@ -578,4 +764,174 @@ document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){
 // multi-view gallery (must load after the other openItem wrappers)
 const _openItemMV=openItem;openItem=function(index){_openItemMV(index);const i=items[index];modal.dataset.image=0;const ctr=modal.querySelector('.modal-gallery-controls');if(ctr&&!ctr.querySelector('.gallery-count')){const c=document.createElement('span');c.className='gallery-count';ctr.insertBefore(c,ctr.children[1])}applyView(i,0)};
 changeModalImage=function(index,direction){const i=items[index],image=modal.querySelector('#modal-gallery-image');const next=(Number(modal.dataset.image||0)+direction+i.gallery.length)%i.gallery.length;image.classList.add('gallery-changing');setTimeout(()=>{image.src=i.gallery[next];image.alt=`${i.name}, view ${next+1}`;modal.dataset.image=next;applyView(i,next);image.classList.remove('gallery-changing')},180)};
+
+// ===== ReShare v2: project-based access, passports, ownership-free contribution, community, skills & spaces, legacy =====
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CM=f=>/^(items\/|tool-|http)/.test(f)?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=900';
+const IMG={print:'Wood_Sink_in_SAIC_Printmaking_Department.JPG',photo:'Photo_Studio_(17239891739).jpg',wood:'tool-hand-tools.jpg',fab:'Library_laser_cutter.jpg',sound:'Intermediapost_Recording_Studio.jpg',clay:'Potter_making_a_bowl_at_Khmer_ceramics_Centre.JPG',paint:'Painting_students_art_league_school.jpg',tower:'2018_MassArt_Tower_Building.jpg',zine:'Papercut_Zine_Library_CambridgeMA_2006-02_1.jpg'};
+const ph=(f,label,cls='')=>`<div class="ph ${cls}" data-label="${esc(label)}"><img loading="lazy" src="${CM(f)}" alt="${esc(label)}" onerror="this.remove()"></div>`;
+const itemIdx=n=>items.findIndex(x=>x.name===n);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- toast + cart ---------- */
+let toastEl;function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.className='rs-toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl)}toastEl.textContent=msg;toastEl.classList.remove('show');void toastEl.offsetWidth;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),3200)}
+function bumpCart(n){const cart=$('.nav-cart'),b=cart&&$('.cart-count',cart);if(!b)return;const v=(+b.dataset.n||0)+n;b.dataset.n=v;b.textContent=v;b.classList.remove('pop');cart.classList.remove('bump');void b.offsetWidth;b.classList.add('pop');cart.classList.add('bump')}
+
+/* ---------- data ---------- */
+const SPACES={
+ print:{n:'Printmaking Studio',w:'Tower Building · 3rd floor',h:'Open studio Mon–Fri',d:'Presses, screens and drying racks',img:IMG.print},
+ photo:{n:'Photo Studio',w:'Design & Media Center',h:'Book 2-hour slots',d:'Backdrops, stands and tethering desk',img:IMG.photo},
+ wood:{n:'Wood Shop',w:'South Building',h:'Safety-trained users',d:'Benches, clamps and hand tools',img:IMG.wood},
+ fab:{n:'Fabrication Lab',w:'Design & Media Center',h:'Book by the hour',d:'Laser cutter and 3D printers',img:IMG.fab},
+ sound:{n:'Sound Booth',w:'Library · level 2',h:'Book 1-hour slots',d:'Quiet booth for recording and mixing',img:IMG.sound},
+ clay:{n:'Ceramics Studio',w:'Tower Building · basement',h:'Open studio hours',d:'Wheels, glaze room and kilns',img:IMG.clay},
+ paint:{n:'Open Painting Studio',w:'Tower Building · 5th floor',h:'Daily until 10 pm',d:'North light, easels and wall space',img:IMG.paint}};
+const PEOPLE={
+ maya:{n:'Maya R.',r:'Risograph and zine printing',tag:'Alumni',s:'MFA Printmaking'},
+ riso:{n:'Open Press Collective',r:'Shared riso and letterpress studio',tag:'Local studio',s:'Boston area'},
+ dev:{n:'Dev S.',r:'Studio lighting 101',tag:'MassArt student',s:'BFA Photography'},
+ fortpoint:{n:'Fort Point Photo Co-op',r:'Darkroom time and group shoots',tag:'Local studio',s:'Boston area'},
+ ana:{n:'Ana C.',r:'Location sound and mixing',tag:'Alumni',s:'Sound design'},
+ emerson:{n:'Neighbouring film lab',r:'Cross-campus equipment swaps',tag:'University',s:'Partner school'},
+ noor:{n:'Noor A.',r:'Poster and type critique',tag:'MassArt student',s:'BFA Graphic Design'},
+ shop:{n:'Wood shop steward',r:'Safety orientation and joinery tips',tag:'MassArt staff',s:'South Building'},
+ somer:{n:'Makerspace member',r:'Larger tools and shared bench time',tag:'Independent artist',s:'Somerville'},
+ sam:{n:'Sam T.',r:'Figure drawing and watercolor',tag:'Alumni',s:'BFA Illustration'},
+ gallery:{n:'Illustrator network',r:'Portfolio reviews and swaps',tag:'Independent artist',s:'Greater Boston'},
+ jordan:{n:'Jordan K.',r:'Glaze testing and wheel throwing',tag:'MassArt student',s:'BFA Ceramics'},
+ clayco:{n:'Neighbourhood clay co-op',r:'Kiln firing access',tag:'Local studio',s:'Boston area'}};
+const PROJECTS=[
+ {k:'zine',t:'Zine or booklet',kw:['zine','booklet','book','publication','magazine','fanzine','comic','folio'],tip:'Fold, cut and bind. Most zines come together in a weekend.',items:['Self-healing Cutting Mat','Professional T-Square Drafting Ruler','Color Formula Guide','Designing Brand Identity'],sp:['print','fab'],pp:['maya','riso']},
+ {k:'photo',t:'Photo shoot',kw:['photo','shoot','portrait','camera','photograph','lookbook','headshot','fashion'],tip:'Light first, then the camera. Book the studio before the gear.',items:['Canon EOS 80D DSLR','Manfrotto Tripod','Photography Lighting Kit','LED Light Panel'],sp:['photo'],pp:['dev','fortpoint']},
+ {k:'film',t:'Short film or motion piece',kw:['film','video','motion','animation','documentary','movie','reel','piece','clip'],tip:'Sound is half the picture. Borrow the mic, not just the camera.',items:['Canon EOS 80D DSLR','Manfrotto Tripod','Lavalier Microphone Kit','Over-Ear Headphones','Portable 1TB SSD Drive','Portable Projector'],sp:['sound','photo'],pp:['ana','emerson']},
+ {k:'poster',t:'Poster series',kw:['poster','series','graphic','branding','identity','logo','illustration','type','typography'],tip:'Proof your colour on paper before you commit to a run.',items:['Wacom Drawing Tablet','Color Formula Guide','Professional T-Square Drafting Ruler','Designing Brand Identity','Self-healing Cutting Mat'],sp:['print','fab'],pp:['noor','riso']},
+ {k:'proto',t:'Physical prototype',kw:['prototype','wood','wooden','model','build','sculpture','furniture','lamp','object','product','maker'],tip:'Cardboard first, wood second. Test the shape before you cut the good stuff.',items:['Woodworking Hand Tool Set','Professional T-Square Drafting Ruler','Hot Glue Gun','Self-healing Cutting Mat'],sp:['wood','fab'],pp:['shop','somer']},
+ {k:'paint',t:'Painting or drawing series',kw:['paint','painting','watercolor','drawing','sketch','figure','canvas','mural','easel','illustrate'],tip:'Set up near a window. Good light saves hours of colour fixing.',items:['Watercolor Travel Set','Artist Tripod Easel','LED Light Panel','Color Formula Guide'],sp:['paint'],pp:['sam','gallery']},
+ {k:'clay',t:'Ceramic or clay work',kw:['ceramic','clay','pottery','tea','vessel','glaze','kiln','bowl','cup'],tip:'Test your glazes on tiles before you fire the real pieces.',items:['Color Formula Guide','Self-healing Cutting Mat','Hot Glue Gun'],sp:['clay'],pp:['jordan','clayco']},
+ {k:'sound',t:'Sound or music piece',kw:['sound','music','audio','podcast','recording','ep','song','field','voice'],tip:'Record room tone for thirty seconds. You will need it in the edit.',items:['Lavalier Microphone Kit','Over-Ear Headphones','Portable Bluetooth Speaker','Portable 1TB SSD Drive'],sp:['sound'],pp:['ana','emerson']}];
+const LEG=[
+ {t:'Neighbourhood Zine, Vol. 2',m:'Maya R. · Printmaking',item:'Self-healing Cutting Mat',img:IMG.zine},
+ {t:'Hand-thrown tea set',m:'Jordan K. · Ceramics',item:'Color Formula Guide',img:IMG.clay},
+ {t:'Laser-cut lamp prototype',m:'Priya S. · Industrial Design',item:'Professional T-Square Drafting Ruler',img:IMG.fab},
+ {t:'Studio portrait series',m:'Leo M. · Photography',item:'Photography Lighting Kit',img:IMG.photo},
+ {t:'Field recording EP',m:'Ana C. · Sound',item:'Lavalier Microphone Kit',img:IMG.sound},
+ {t:'Figure drawing series',m:'Sam T. · Illustration',item:'Watercolor Travel Set',img:IMG.paint}];
+const NET=[
+ {t:'MassArt students',img:IMG.paint,d:'Borrow what a project needs, then pass it on.',g:'Gives: time, spare gear',a:'Gets: tools, spaces, peers'},
+ {t:'Alumni',img:IMG.tower,d:'Hold tools between projects and mentor current makers.',g:'Gives: expertise, caretaking',a:'Gets: studio access, community'},
+ {t:'Independent artists',img:IMG.clay,d:'Freelancers use equipment without buying it.',g:'Gives: skills, commissions',a:'Gets: shared equipment'},
+ {t:'Neighbouring universities',img:IMG.fab,d:'Labs and shops open to each other’s makers.',g:'Gives: lab time',a:'Gets: specialist tools'},
+ {t:'Local studios',img:IMG.print,d:'Print shops, darkrooms and co-ops join the network.',g:'Gives: capacity',a:'Gets: new collaborators'},
+ {t:'Businesses',img:IMG.photo,d:'Retire or lend equipment instead of storing it.',g:'Gives: idle equipment',a:'Gets: creative reuse'}];
+const MODES={
+ lend:{t:'Temporarily lend',d:'Keep ownership. Set the dates, and it comes back to you.',b:['You choose the window','Returns to you after each loan'],cta:'Lend it →',done:'Your item is on loan to the community.'},
+ give:{t:'Permanently contribute',d:'Move it into collective ownership. The whole community looks after it.',b:['Becomes a shared commons item','You are credited in its passport'],cta:'Contribute it →',done:'Your item now belongs to the commons.'},
+ care:{t:'Become a temporary caretaker',d:'Hold it between projects. Others borrow from you, and you keep it in good shape.',b:['You hold it for a set term','Passed on when your term ends'],cta:'Become a caretaker →',done:'You are now a caretaker for this item.'}};
+
+/* ---------- passport ---------- */
+const MAKERS=['Maya R.','Jordan K.','Priya S.','Leo M.','Ana C.','Sam T.','Noor A.','Eli B.'];
+const REPAIR={Cameras:'Sensor cleaned and shutter tested',Tools:'Edges sharpened and handles re-wrapped','Art Supplies':'Worn surfaces replaced and refilled','Electronics':'Firmware updated and cables replaced','Studio Equipment':'Joints tightened and diffusers replaced',Books:'Spine repaired with archival tape'};
+const userLegacy=[];
+function legacyFor(idx){const it=items[idx],own=userLegacy.filter(l=>l.item===it.name),seed=LEG.filter(l=>l.item===it.name),rest=LEG.filter(l=>l.item!==it.name);const out=[...own,...seed];let k=idx%rest.length;while(out.length<3){out.push(rest[k%rest.length]);k++}return out.slice(0,4)}
+function passportHTML(idx){const it=items[idx],pick=n=>MAKERS[(idx*3+n)%MAKERS.length];const leg=legacyFor(idx);
+ const ev=[['Sep 2024',`Contributed by <b>${pick(0)}</b>. Collectively owned from day one.`],['Nov 2024',`Borrowed by <b>${pick(1)}</b> for “${esc(leg[0].t)}”.`],['Feb 2025',`Repaired: ${REPAIR[it.cat]||'Checked and cleaned'}.`],['Jun 2025',`Cared for over the summer by alumni caretaker <b>${pick(2)}</b>.`],['Fall 2026',`Back on campus at ${esc(it.loc)}. ${it.shared} creative uses so far.`]];
+ return `<div class="modal-card share-modal pass-card"><div class="modal-info pass"><button class="modal-close" onclick="backToItem(${idx})" aria-label="Back to item">×</button>
+ <div class="eyebrow">PRODUCT PASSPORT</div><h2>${esc(it.name)}</h2><span class="proto-tag">Prototype data</span>
+ <div class="pass-id"><div><small>Passport ID</small><b>RS-${1000+idx*37}</b></div><div><small>Held by</small><b>Collective ownership</b></div><div><small>Condition</small><b>${esc(it.condition)}</b></div></div>
+ <div class="pass-stats"><div><b>${it.shared}</b><small>creative uses</small></div><div><b>${new Set([pick(0),pick(1),pick(2)]).size+leg.length-1}</b><small>makers</small></div><div><b>1</b><small>repair</small></div><div><b>2</b><small>years in use</small></div></div>
+ <h3>Journey</h3><ol class="pass-tl">${ev.map(e=>`<li><span>${e[0]}</span><p>${e[1]}</p></li>`).join('')}</ol>
+ <h3>Made with this object</h3><div class="pass-gal">${leg.map(l=>`<figure>${ph(l.img,l.t)}<figcaption><b>${esc(l.t)}</b><span>${esc(l.m)}</span></figcaption></figure>`).join('')}</div>
+ <div class="pass-actions"><button class="button light" onclick="backToItem(${idx})">Back to item</button><button class="button dark" onclick="openItem(${idx});setTimeout(()=>{const b=document.querySelector('.item-modal .button.dark');b&&b.click()},60)">Borrow this item →</button></div></div></div>`}
+window.openPassport=function(idx){modal.innerHTML=passportHTML(idx);modal.classList.add('open');document.body.style.overflow='hidden'};
+
+/* ---------- Create a Project ---------- */
+function matchProject(q){q=q.toLowerCase();let best=null,sc=0;PROJECTS.forEach(p=>{let s=0;p.kw.forEach(w=>{if(q.includes(w))s+=w.length>3?2:1});if(q.includes(p.k))s+=1;if(s>sc){sc=s;best=p}});return best}
+function itemCard(n){const i=itemIdx(n);if(i<0)return '';const it=items[i];return `<button class="kit-item" onclick="openItem(${i})"><div class="kit-thumb"><img src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()"></div><span><b>${esc(it.name)}</b><small>${esc(it.cat)} · ${esc(it.loc)}</small></span><i>→</i></button>`}
+function spaceCard(k){const s=SPACES[k];return `<div class="kit-space">${ph(s.img,s.n)}<div><b>${s.n}</b><small>${s.w}</small><small>${s.h}</small><button class="mini" data-toast="Slot requested for ${esc(s.n)}.">Book a slot</button></div></div>`}
+function personCard(k){const p=PEOPLE[k];return `<div class="kit-person"><span class="av">${p.n[0]}</span><div><b>${p.n}</b><small>${p.r}</small><em>${p.tag}</em><button class="mini" data-toast="Message sent to ${esc(p.n)}.">Ask for help</button></div></div>`}
+let lastKit=null;
+function renderKit(q){const out=$('#proj-result');if(!q.trim()){toast('Tell us what you want to create first.');return}
+ const p=matchProject(q)||PROJECTS[3],exact=!!matchProject(q);lastKit={p,q};
+ out.innerHTML=`<div class="kit-head"><div><div class="eyebrow">Your project kit</div><h2>${exact?esc(p.t):'A starter kit'}</h2><p>${exact?esc(p.tip):'We could not match your idea exactly, so here is a versatile starter kit. Try words like zine, film or prototype.'}</p></div><div class="kit-actions"><button class="button dark" id="kit-save">Add whole kit →</button></div></div>
+ <div class="kit-cols"><div class="kit-col"><h3><span>01</span>Tools &amp; materials</h3>${p.items.map(itemCard).join('')}</div><div class="kit-col"><h3><span>02</span>Spaces</h3>${p.sp.map(spaceCard).join('')}</div><div class="kit-col"><h3><span>03</span>People &amp; skills</h3>${p.pp.map(personCard).join('')}</div></div><div class="proto-tag" style="margin-top:14px">Prototype examples of spaces, people and partners</div>`;
+ out.hidden=false;out.classList.remove('in');void out.offsetWidth;out.classList.add('in');
+ $('#kit-save').onclick=()=>{const list=store.get('rs-projects',[]);list.unshift({t:p.t,q:q,items:p.items,when:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});store.set('rs-projects',list.slice(0,6));bumpCart(p.items.length);toast(`${p.items.length} resources added to your project.`);renderJourney()};
+ setTimeout(()=>out.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+function buildProjectUI(){const head=$('#explore .pagehead');if(!head||$('#proj-builder'))return;
+ head.innerHTML=`<div><div class="eyebrow">Project-based access</div><h1>What do you want to create?</h1></div><p class="section-copy">Describe the project. ReShare matches you with tools, materials, spaces and people who can help.</p>`;
+ const filters=$('#explore .filters');
+ const b=document.createElement('div');b.id='proj-builder';b.className='section proj-builder';
+ b.innerHTML=`<form class="proj-form" id="proj-form"><label for="proj-q">I want to make…</label><div class="proj-row"><input id="proj-q" autocomplete="off" placeholder="a zine about my neighbourhood, a portrait series, a wooden lamp…"><button class="button dark" type="submit">Build my kit →</button></div><div class="proj-chips">${PROJECTS.map(p=>`<button type="button" class="chip" data-q="${esc(p.t)}">${esc(p.t)}</button>`).join('')}</div></form><div id="proj-result" class="proj-result" hidden></div>`;
+ head.after(b);
+ if(filters){const h=document.createElement('div');h.className='browse-head';h.innerHTML=`<div class="eyebrow">Or browse everything</div><h2>All resources</h2>`;filters.before(h)}
+ $('#proj-form').onsubmit=e=>{e.preventDefault();renderKit($('#proj-q').value)};
+ $$('.proj-chips .chip',b).forEach(c=>c.onclick=()=>{$('#proj-q').value=c.dataset.q;$$('.proj-chips .chip',b).forEach(x=>x.classList.toggle('selected',x===c));renderKit(c.dataset.q)})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast)});
+window.startProject=function(q){go('explore');setTimeout(()=>{const i=$('#proj-q');if(i){i.value=q||'';i.focus();if(q)renderKit(q)}},60)};
+
+/* ---------- Contribute (ownership-free membership) ---------- */
+let mode='lend';
+function buildContribute(){const wrap=$('#share .formwrap');if(!wrap||$('#mode-pick'))return;
+ $('#share .eyebrow').textContent='Ownership-free membership';
+ const h1=$('#share h1');h1.innerHTML='Not using it?<br>Let it keep creating.';
+ $('#share .lead').textContent='You do not have to give something up to share it. Choose how you want to contribute.';
+ const pick=document.createElement('div');pick.id='mode-pick';pick.className='mode-pick';
+ pick.innerHTML=Object.entries(MODES).map(([k,m],i)=>`<button type="button" class="mode-card${k===mode?' on':''}" data-m="${k}"><span class="mode-n">0${i+1}</span><b>${m.t}</b><p>${m.d}</p><ul>${m.b.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('');
+ $('#share .formcard').before(pick);
+ const card=$('#share .formcard'),rows=$$('.formrow',card),dateRow=rows[1];
+ dateRow.insertAdjacentHTML('afterend',`<div class="formrow only-lend"><div class="field"><label>Available until</label><input type="date"></div><div class="field"><label>Who can borrow</label><select><option>Anyone in the network</option><option>MassArt only</option></select></div></div><div class="formrow only-give"><div class="field"><label>Credit me in the passport as</label><select><option>My name</option><option>Anonymous contributor</option></select></div><div class="field"><label>Collective ownership</label><label class="check"><input type="checkbox"> I understand this becomes a shared commons item</label></div></div><div class="formrow only-care"><div class="field"><label>Caretaking term</label><select><option>This semester</option><option>Academic year</option><option>Summer only</option></select></div><div class="field"><label>Where will you keep it?</label><input placeholder="e.g. My studio, Tower 4th floor"></div></div>`);
+ $$('.mode-card',pick).forEach(c=>c.onclick=()=>setMode(c.dataset.m));setMode(mode)}
+function setMode(m){mode=m;const s=$('#share');s.dataset.mode=m;$$('.mode-card',s).forEach(c=>c.classList.toggle('on',c.dataset.m===m));const pub=$$('#share .formcard .button.dark')[0];if(pub)pub.textContent=MODES[m].cta;const lab=$('#share .formcard .formrow .field label');}
+const _sss=window.showShareSuccess;
+window.showShareSuccess=function(){_sss();const s=$('#share-success');if(!s)return;const id='RS-'+(2000+Math.floor(Math.random()*900));s.innerHTML=`<img class="reshare-mark" src="reshare-mark.svg" alt=""><h2>${MODES[mode].t}.<br>It is in motion.</h2><p>${MODES[mode].done} It now has its own passport: <b>${id}</b>. Every project made with it will be added to its story.</p><button class="button" onclick="go('myloop')">Go to My Creative Journey</button>`};
+
+/* ---------- Community + Skills & Spaces + impact extras ---------- */
+function buildCommunity(){const g=$('#net-grid');if(!g||g.children.length)return;
+ g.innerHTML=NET.map(n=>`<article class="net-card">${ph(n.img,n.t,'net-ph')}<div class="net-body"><h3>${n.t}</h3><p>${n.d}</p><div class="net-tags"><span>${n.g}</span><span>${n.a}</span></div></div></article>`).join('');
+ $('#legacy-grid').innerHTML=LEG.map(l=>{const i=itemIdx(l.item);return `<button class="legacy-card" onclick="openPassport(${i})">${ph(l.img,l.t,'leg-ph')}<span class="leg-body"><b>${esc(l.t)}</b><small>${esc(l.m)}</small><em>Made with ${esc(l.item)} →</em></span></button>`}).join('');
+ $('#mode-summary').innerHTML=Object.entries(MODES).map(([k,m],i)=>`<div class="ms"><span class="mode-n">0${i+1}</span><h3>${m.t}</h3><p>${m.d}</p><button class="button light" onclick="go('share');setTimeout(()=>setContribMode('${k}'),80)">Contribute this way</button></div>`).join('')}
+window.setContribMode=m=>setMode(m);
+function buildSpaces(){const sp=$('#sp-spaces');if(!sp||sp.children.length)return;
+ sp.innerHTML=Object.values(SPACES).map(s=>`<article class="space-card">${ph(s.img,s.n,'sp-ph')}<div class="sp-body"><h3>${s.n}</h3><small>${s.w}</small><p>${s.d}</p><div class="sp-foot"><span>${s.h}</span><button class="button light" data-toast="Slot requested for ${esc(s.n)}.">Book a slot</button></div></div></article>`).join('');
+ $('#sp-skills').innerHTML=Object.values(PEOPLE).map(p=>`<article class="skill-card"><span class="av">${p.n[0]}</span><div><h3>${p.n}</h3><p>${p.r}</p><div class="sk-meta"><em>${p.tag}</em><small>${p.s}</small></div><button class="button light" data-toast="Session request sent to ${esc(p.n)}.">Request a session</button></div></article>`).join('');
+ $$('#sp-tabs button').forEach(b=>b.onclick=()=>{$$('#sp-tabs button').forEach(x=>x.classList.toggle('active',x===b));$('#sp-spaces').hidden=b.dataset.t!=='spaces';$('#sp-skills').hidden=b.dataset.t!=='skills'})}
+function impactExtras(){const imp=$('#impact');if(!imp||$('#hold-split'))return;
+ const sec=document.createElement('div');sec.className='section';sec.id='hold-split';
+ sec.innerHTML=`<div class="section-head"><div><div class="eyebrow">How resources are held</div><h2>Ownership is optional.</h2></div><span class="proto-tag">Illustrative prototype data</span></div><div class="split">${[['Temporarily lent',58,'var(--blue)'],['Collectively owned',27,'var(--green)'],['Held by caretakers',15,'var(--orange)']].map(r=>`<div class="split-row"><span>${r[0]}</span><div class="bar"><i style="--w:${r[1]}%;background:${r[2]}"></i></div><b>${r[1]}%</b></div>`).join('')}</div>`;
+ imp.appendChild(sec);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{$$('.bar i',sec).forEach(i=>{i.classList.toggle('go',e.isIntersecting)})}),{threshold:.3});io.observe(sec)}
+function renderJourney(){const j=$('#myloop .dashboard');if(!j)return;let box=$('#journey-extra');if(!box){box=document.createElement('div');box.id='journey-extra';box.className='journey-extra';j.appendChild(box)}
+ const pr=store.get('rs-projects',[]);const mine=userLegacy;
+ box.innerHTML=`<div class="panel"><div class="eyebrow">My projects</div>${pr.length?pr.map(p=>`<div class="jp"><b>${esc(p.t)}</b><small>${p.when} · ${p.items.length} resources</small></div>`).join(''):`<p class="small">No projects yet. Describe what you want to create and ReShare builds your kit.</p><button class="button dark" onclick="startProject('')">Start a project →</button>`}</div><div class="panel"><div class="eyebrow">My creative legacy</div>${mine.length?`<div class="jl">${mine.map(l=>`<figure><div class="ph jl-ph"><img src="${esc(l.img)}" alt=""></div><figcaption><b>${esc(l.t)}</b><small>Made with ${esc(l.item)}</small></figcaption></figure>`).join('')}</div>`:`<p class="small">When you return an item, share what you made with it. It joins the object’s passport for the next maker.</p>`}</div>`}
+
+/* ---------- Return: show what you made ---------- */
+const _orm=window.openReturnModal;
+window.openReturnModal=function(){_orm();const proof=$('.item-modal .proof');if(!proof||$('.item-modal .legacy-up'))return;
+ const box=document.createElement('div');box.className='legacy-up';
+ box.innerHTML=`<div class="proof-label">What did you make with it?<span>OPTIONAL</span></div><div class="legacy-row"><label class="legacy-drop"><div class="legacy-thumb">+</div><div><strong>Share your project</strong><p>Add a photo of what you made. It joins this object’s passport.</p></div><input type="file" accept="image/*" hidden></label><input class="legacy-title" placeholder="Name your project (e.g. Night Bus, short film)"></div>`;
+ proof.after(box);const inp=$('input[type=file]',box),th=$('.legacy-thumb',box);inp.onchange=()=>{const f=inp.files[0];if(!f)return;const url=URL.createObjectURL(f);th.innerHTML=`<img alt="" src="${url}">`;box.dataset.img=url}};
+const _rms=window.returnModalSuccess;
+window.returnModalSuccess=function(){const box=$('.item-modal .legacy-up');if(box&&box.dataset.img){userLegacy.unshift({t:($('.legacy-title',box).value||'Untitled project').trim(),m:'Hiya P. · MassArt',item:'Canon EOS 80D DSLR',img:box.dataset.img});renderJourney()}_rms();if(box&&box.dataset.img)setTimeout(()=>{const p=$('.item-modal .modal-info p.lead');if(p)p.textContent='The camera is ready for its next project, and your work is now part of its story.'},30)};
+
+/* ---------- item popup: passport button ---------- */
+const _oi=window.openItem;
+window.openItem=function(index){_oi(index);const b=$('.item-modal .detail-toggle');if(b){const nb=b.cloneNode(true);nb.textContent='Product passport →';nb.removeAttribute('onclick');nb.onclick=()=>openPassport(index);b.replaceWith(nb);const d=$('.item-modal .item-detail-copy');if(d)d.remove()}};
+
+/* ---------- navigation ---------- */
+const NAV=['home','explore','share','impact','community','spaces','myloop'];
+const _go=window.go;
+window.go=function(id,h){_go(id,h);$$('.navlinks button').forEach((b,i)=>b.classList.toggle('active',NAV[i]===id));if(id==='community')buildCommunity();if(id==='spaces')buildSpaces();if(id==='myloop')renderJourney()};
+
+/* ---------- hero line ---------- */
+function heroLine(){const q=$('.makeit-q');if(!q||q.dataset.bound)return;q.dataset.bound=1;q.setAttribute('role','button');q.tabIndex=0;q.title='Start a project';const run=()=>startProject(($('#makeit-word')||{}).textContent||'');q.onclick=run;q.onkeydown=e=>{if(e.key==='Enter')run()};q.insertAdjacentHTML('beforeend','<span class="makeit-go" aria-hidden="true">→</span>')}
+
+
+function buildPillars(){const g=$('#pillar-grid');if(!g||g.children.length)return;
+ const P=[['01','Project-based access','Describe what you want to create. We connect you with the tools, materials, spaces and people to make it happen.',IMG.photo,"go('explore')",'Create a project'],['02','Ownership-free membership','Lend it, contribute it to the commons, or care for it between projects. Ownership becomes optional.',IMG.tower,"go('share')",'Contribute a resource'],['03','Creative legacy','Every object carries a passport: its journey, its makers and everything that was made with it.',IMG.zine,"go('community')",'See the legacy']];
+ g.innerHTML=P.map(p=>`<button class="pillar" onclick="${p[4]}">${ph(p[3],p[1],'pil-ph')}<span class="pil-body"><i>${p[0]}</i><b>${p[1]}</b><small>${p[2]}</small><em>${p[5]} →</em></span></button>`).join('')}
+buildPillars();
+buildProjectUI();buildContribute();buildCommunity();buildSpaces();impactExtras();renderJourney();heroLine();
+})();
 </script></body></html>
