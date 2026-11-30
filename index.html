@@ -956,7 +956,7 @@ window.returnModalSuccess=function(){const box=$('.item-modal .legacy-up');if(bo
 
 /* ---------- item popup: passport button ---------- */
 const _oi=window.openItem;
-window.openItem=function(index){_oi(index);const b=$('.item-modal .detail-toggle');if(b){const nb=b.cloneNode(true);nb.textContent='Product passport →';nb.removeAttribute('onclick');nb.onclick=()=>openPassport(index);b.replaceWith(nb);const d=$('.item-modal .item-detail-copy');if(d)d.remove()}};
+window.openItem=function(index){_oi(index);const b=$('.item-modal .detail-toggle');if(b){const nb=b.cloneNode(true);nb.textContent='Item story →';nb.removeAttribute('onclick');nb.onclick=()=>openPassport(index);b.replaceWith(nb);const d=$('.item-modal .item-detail-copy');if(d)d.remove()}};
 
 /* ---------- navigation ---------- */
 const NAV=['home','explore','share','impact','community','spaces'];
