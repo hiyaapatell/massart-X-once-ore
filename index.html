@@ -908,6 +908,30 @@ window.openBookModal=function(k){const sp=SPACES[k];if(!sp)return;const d=new Da
   const pretty=new Date(dt+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
   modal.innerHTML=`<div class="modal-card" style="grid-template-columns:1fr;width:min(560px,100%)"><div class="modal-info" style="text-align:center;padding:64px 44px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button><img class="reshare-mark" src="reshare-mark.svg" alt="" style="margin:0 auto 25px"><div class="eyebrow">SLOT BOOKED</div><h2>${esc(sp.n)}<br>is yours.</h2><p class="lead" style="font-size:16px;margin:auto">${esc(pretty)} · ${esc(pick)}</p><button class="button dark" onclick="closeItem()">Done →</button></div></div>`}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-book]');if(a)openBookModal(a.dataset.book)});
+/* ---------- Request a session popup ---------- */
+window.openSessionModal=function(k){const p=PEOPLE[k];if(!p)return;const d=new Date(),pad=n=>String(n).padStart(2,'0'),today=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;let when='',fmt='';
+ const chips=(id,arr)=>`<div id="${id}" style="display:flex;gap:8px;flex-wrap:wrap">${arr.map(t=>`<button type="button" class="chip" data-t="${t}">${t}</button>`).join('')}</div>`;
+ modal.innerHTML=`<div class="modal-card share-modal" style="grid-template-columns:1fr;width:min(520px,100%)"><div class="modal-info" style="padding:40px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button>
+ <div class="eyebrow">Request a session</div><h2 style="margin:6px 0 4px;font-size:28px;line-height:1.1">${esc(p.n)}</h2><p class="lead" style="font-size:15px;margin:0 0 18px;text-align:left;max-width:none">${esc(p.r)}</p>
+ <div class="field"><label for="rs-date">Preferred date *</label><input id="rs-date" type="date" min="${today}"></div>
+ <div class="field"><label>Time *</label>${chips('rs-when',['Morning','Afternoon','Evening'])}</div>
+ <div class="field"><label>Format *</label>${chips('rs-fmt',['In person','Online'])}</div>
+ <div class="field"><label for="rs-name">Your name *</label><input id="rs-name" autocomplete="name" placeholder="Your name"></div>
+ <div class="field"><label for="rs-note">What do you want to learn? *</label><input id="rs-note" maxlength="100" placeholder="e.g. printing a 16-page zine"></div>
+ <button class="button dark" id="rs-send" style="margin-top:4px">Send request →</button></div></div>`;
+ modal.classList.add('open');document.body.style.overflow='hidden';
+ const g=id=>document.getElementById(id),wire=(id,set)=>{g(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;set(b.dataset.t);g(id).querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b))}};
+ wire('rs-when',v=>when=v);wire('rs-fmt',v=>fmt=v);
+ g('rs-send').onclick=()=>{const dt=g('rs-date').value,nm=g('rs-name').value.trim(),nt=g('rs-note').value.trim();
+  if(!dt||dt<today){g('rs-date').focus();toast('Pick a date today or later.');return}
+  if(!when){toast('Choose a time.');return}
+  if(!fmt){toast('Choose in person or online.');return}
+  if(!nm){g('rs-name').focus();toast('Add your name.');return}
+  if(!nt){g('rs-note').focus();toast('Say what you want to learn.');return}
+  const pretty=new Date(dt+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+  modal.innerHTML=`<div class="modal-card" style="grid-template-columns:1fr;width:min(520px,100%)"><div class="modal-info" style="text-align:center;padding:64px 44px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button><img class="reshare-mark" src="reshare-mark.svg" alt="" style="margin:0 auto 25px"><div class="eyebrow">REQUEST SENT</div><h2>${esc(p.n)}<br>will reply soon.</h2><p class="lead" style="font-size:16px;margin:auto">${esc(pretty)} · ${esc(when)} · ${esc(fmt)}</p><button class="button dark" onclick="closeItem()">Done →</button></div></div>`}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-session]');if(a)openSessionModal(a.dataset.session)});
+
 /* ---------- Join network popup ---------- */
 window.openNetModal=function(i){const n=NET[i];if(!n)return;let want='';
  modal.innerHTML=`<div class="modal-card share-modal" style="grid-template-columns:1fr;width:min(520px,100%)"><div class="modal-info" style="padding:0"><button class="modal-close" onclick="closeItem()" aria-label="Close" style="z-index:2">×</button>
@@ -956,7 +980,7 @@ function buildCommunity(){const g=$('#net-grid');if(!g||g.children.length)return
 window.setContribMode=m=>setMode(m);
 function buildSpaces(){const sp=$('#sp-spaces');if(!sp||sp.children.length)return;
  sp.innerHTML=Object.entries(SPACES).map(([k,s])=>`<article class="space-card">${ph(s.img,s.n,'sp-ph')}<div class="sp-body"><h3>${s.n}</h3><small>${s.w}</small><p>${s.d}</p><div class="sp-foot"><span>${s.h}</span><button class="button light" data-book="${k}">Book a slot</button></div></div></article>`).join('');
- $('#sp-skills').innerHTML=Object.values(PEOPLE).map(p=>`<article class="skill-card"><span class="av">${p.n[0]}</span><div><h3>${p.n}</h3><p>${p.r}</p><div class="sk-meta"><em>${p.tag}</em><small>${p.s}</small></div><button class="button light" data-toast="Session request sent to ${esc(p.n)}.">Request a session</button></div></article>`).join('');
+ $('#sp-skills').innerHTML=Object.entries(PEOPLE).map(([k,p])=>`<article class="skill-card"><span class="av">${p.n[0]}</span><div><h3>${p.n}</h3><p>${p.r}</p><div class="sk-meta"><em>${p.tag}</em><small>${p.s}</small></div><button class="button light" data-session="${k}">Request a session</button></div></article>`).join('');
  $$('#sp-tabs button').forEach(b=>b.onclick=()=>{$$('#sp-tabs button').forEach(x=>x.classList.toggle('active',x===b));$('#sp-spaces').hidden=b.dataset.t!=='spaces';$('#sp-skills').hidden=b.dataset.t!=='skills'})}
 function impactExtras(){const imp=$('#impact');if(!imp||$('#hold-split'))return;
  const sec=document.createElement('div');sec.className='section';sec.id='hold-split';
