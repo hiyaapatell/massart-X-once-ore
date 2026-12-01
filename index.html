@@ -884,7 +884,7 @@ function legacyFor(idx){const it=items[idx],own=userLegacy.filter(l=>l.item===it
 function passportHTML(idx){const it=items[idx],pick=n=>MAKERS[(idx*3+n)%MAKERS.length];const leg=legacyFor(idx);
  const ev=[['Sep 2024',`Contributed by <b>${pick(0)}</b>. Collectively owned from day one.`],['Nov 2024',`Borrowed by <b>${pick(1)}</b> for “${esc(leg[0].t)}”.`],['Feb 2025',`Repaired: ${REPAIR[it.cat]||'Checked and cleaned'}.`],['Jun 2025',`Cared for over the summer by alumni caretaker <b>${pick(2)}</b>.`],['Fall 2026',`Back on campus at ${esc(it.loc)}. ${it.shared} creative uses so far.`]];
  return `<div class="modal-card share-modal pass-card"><div class="modal-info pass"><button class="modal-close" onclick="backToItem(${idx})" aria-label="Back to item">×</button>
- <div class="eyebrow">ITEM STORY</div><h2>${esc(it.name)}</h2><span class="proto-tag">Prototype data</span>
+ <div class="eyebrow">ITEM STORY</div><h2>${esc(it.name)}</h2>
  <div class="pass-id"><div><small>Item ID</small><b>RS-${1000+idx*37}</b></div><div><small>Held by</small><b>Collective ownership</b></div><div><small>Condition</small><b>${esc(it.condition)}</b></div></div>
  <div class="pass-stats"><div><b>${it.shared}</b><small>creative uses</small></div><div><b>${new Set([pick(0),pick(1),pick(2)]).size+leg.length-1}</b><small>makers</small></div><div><b>1</b><small>repair</small></div><div><b>2</b><small>years in use</small></div></div>
  <h3>Journey</h3><ol class="pass-tl">${ev.map(e=>`<li><span>${e[0]}</span><p>${e[1]}</p></li>`).join('')}</ol>
