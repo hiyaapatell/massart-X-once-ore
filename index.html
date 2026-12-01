@@ -1141,4 +1141,7 @@ function buildPillars(){const g=$('#pillar-grid');if(!g||g.children.length)retur
 buildPillars();
 buildProjectUI();buildContribute();buildCommunity();buildSpaces();impactExtras();renderJourney();heroLine();
 })();
+/* deep links */
+(()=>{const R={create:()=>go('explore'),'project-match':()=>startProject('screen printing posters'),'project-match-film':()=>startProject('filming an interview'),request:()=>{go('explore');openRequestModal('form')},'request-board':()=>{go('explore');openRequestModal('board')},availability:()=>{go('explore');openItem(0)},'skill-swap':()=>{go('explore');openItem(0);setTimeout(()=>{const r=document.querySelector('.skill-row');r&&r.scrollIntoView({block:'center',behavior:'smooth'})},400)},share:()=>go('share'),impact:()=>go('impact')};
+ const route=()=>{const f=R[location.hash.slice(1)];if(f)setTimeout(f,350)};addEventListener('hashchange',route);route()})();
 </script></body></html>
