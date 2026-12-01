@@ -988,7 +988,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-session]')
  const st=root.querySelector('.pass-stats');if(st&&!root.querySelector('.pass-hint'))st.insertAdjacentHTML('afterend','<p class="pass-hint">Tap a number to see its moments ↓</p>');
  root.querySelectorAll('.pass-gal figure').forEach((f,i)=>{const t=(f.querySelector('b')||{}).textContent||'';let n=3+((t.length*7+i*5)%17),on=false;const h=document.createElement('button');h.className='pass-heart';h.type='button';h.setAttribute('aria-label','Love this project');
   const draw=()=>{h.textContent=(on?'♥ ':'♡ ')+n;h.classList.toggle('on',on)};draw();
-  h.onclick=()=>{on=!on;n+=on?1:-1;draw();h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')};f.appendChild(h)})}})();
+  h.onclick=e=>{e.stopPropagation();on=!on;n+=on?1:-1;draw();h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')};f.appendChild(h);
+  f.style.cursor='pointer';f.tabIndex=0;f.setAttribute('role','button');
+  const open=()=>{const src=(f.querySelector('img')||{}).src||'',ti=t,me=(f.querySelector('figcaption span')||{}).textContent||'',nm=items[idx].name,who=me.split('·')[0].trim(),fld=(me.split('·')[1]||'').trim();
+   modal.innerHTML=`<div class="modal-card share-modal" style="grid-template-columns:1fr;width:min(560px,100%)"><div class="modal-info" style="padding:0"><button class="modal-close" onclick="openPassport(${idx})" aria-label="Back" style="z-index:2">×</button>
+   <div style="height:280px;overflow:hidden">${src?`<img src="${esc(src)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;animation:cardFade .6s ease backwards">`:''}</div>
+   <div style="padding:28px 36px 34px"><div class="eyebrow">${esc(fld||'Project')}</div><h2 style="margin:6px 0 4px;font-size:28px;line-height:1.1">${esc(ti)}</h2><p class="lead" style="font-size:15px;margin:0 0 6px;text-align:left;max-width:none">By ${esc(who)}</p>
+   <p style="margin:0 0 18px;font-size:14px;color:#51534f">Made with the <b>${esc(nm)}</b>. Every project adds a new chapter to its item story.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="button light" style="flex:1;margin:0" onclick="openPassport(${idx})">← Item story</button><button class="button dark" style="flex:1.4;margin:0" onclick="openItem(${idx});setTimeout(()=>{const b=document.querySelector('.item-modal .button.dark');b&&b.click()},60)">Borrow this item →</button></div></div></div></div>`};
+  f.onclick=open;f.onkeydown=e=>{if(e.key==='Enter')open()}})}})();
 
 
 /* ---------- Join network popup ---------- */
