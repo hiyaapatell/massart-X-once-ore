@@ -498,6 +498,7 @@ html,body{overflow-x:clip}
 .item .tag{transition:transform .4s var(--ease),background-color .3s ease}.item:hover .tag{transform:translateY(-3px) rotate(-3deg);background:var(--yellow)}
 .item:active{transform:scale(.98)!important}
 .topline{display:none!important}.shell .nav{top:0!important;margin-top:0!important;border-radius:0 0 16px 16px!important}
+.pass-stats div.stat-in{animation:passStat .6s var(--ease) backwards}@keyframes passStat{from{opacity:0;transform:translateY(22px) scale(.92)}}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
@@ -979,7 +980,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-session]')
 (()=>{const _op=window.openPassport;window.openPassport=function(idx){_op(idx);const root=modal.querySelector('.pass');if(!root)return;
  const lis=[...root.querySelectorAll('.pass-tl li')],tl=root.querySelector('.pass-tl');lis.forEach((li,i)=>li.style.setProperty('--i',i));
  const tiles=[...root.querySelectorAll('.pass-stats>div')];
- tiles.forEach(t=>{const b=t.querySelector('b'),n=parseInt(b.textContent)||0;let c=0;const step=Math.max(1,Math.ceil(n/16));const iv=setInterval(()=>{c=Math.min(n,c+step);b.textContent=c;if(c>=n)clearInterval(iv)},45)});
+ const tg=tiles.map(t=>parseInt(t.querySelector('b').textContent)||0),runStats=()=>tiles.forEach((t,i)=>{const b=t.querySelector('b');t.classList.remove('stat-in');void t.offsetWidth;t.style.animationDelay=(i*80)+'ms';t.classList.add('stat-in');const t0=performance.now()+i*80,tick=now=>{const k=Math.min(1,Math.max(0,(now-t0)/900));b.textContent=Math.round(tg[i]*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};tiles.forEach(()=>0);b.textContent=0;requestAnimationFrame(tick)});
+ const sEl=root.querySelector('.pass-stats');if(sEl){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats();else tiles.forEach(t=>t.classList.remove('stat-in'))}),{threshold:.4,root:null});io.observe(sEl)}
  const pats=[/Borrowed|Back on campus/,/Contributed|Borrowed|Cared/,/Repaired/,/.*/];
  tiles.forEach((t,ti)=>t.onclick=()=>{const was=t.classList.contains('on');tiles.forEach(x=>x.classList.remove('on'));lis.forEach(l=>l.classList.remove('hl'));tl.classList.remove('dim');
   if(was)return;t.classList.add('on');lis.forEach(l=>{if(pats[ti].test(l.textContent))l.classList.add('hl')});if(ti<3)tl.classList.add('dim');tl.scrollIntoView({behavior:'smooth',block:'center'})});
