@@ -465,6 +465,23 @@ html,body{overflow-x:clip}
 .shell .nav .navlinks button::after{left:11px!important;right:11px!important}
 .shell .nav .nav-search{font-size:13.5px!important}
 .shell .nav .profile{width:34px!important;height:34px!important;font-size:12px!important}
+.pass-tl li{opacity:0;animation:passIn .5s var(--ease) forwards;animation-delay:calc(var(--i,0)*110ms + 150ms);transition:background .25s ease,transform .25s var(--ease);border-radius:12px;padding:4px 8px;margin:-4px -8px}
+@keyframes passIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.pass-tl li:hover{background:rgba(35,107,82,.07);transform:translateX(4px)}
+.pass-tl li:before{transition:transform .25s var(--ease),background .25s ease}
+.pass-tl li:hover:before,.pass-tl li.hl:before{transform:scale(1.5);background:var(--blue)}
+.pass-tl li.hl{background:rgba(255,211,77,.35)}
+.pass-tl.dim li:not(.hl){opacity:.35!important}
+.pass-stats div{cursor:pointer;transition:transform .25s var(--ease),box-shadow .3s ease,background .25s ease}
+.pass-stats div:hover{transform:translateY(-4px);box-shadow:5px 5px 0 var(--yellow)}
+.pass-stats div.on{background:var(--yellow)}
+.pass-hint{font:700 10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:10px 0 0}
+.pass-gal figure{position:relative;transition:transform .3s var(--ease)}
+.pass-gal figure:hover{transform:translateY(-4px)}
+.pass-gal .ph{overflow:hidden}.pass-gal .ph img{transition:transform .6s var(--ease)}.pass-gal figure:hover .ph img{transform:scale(1.08)}
+.pass-heart{position:absolute;top:8px;right:8px;border:0;border-radius:999px;background:rgba(255,255,255,.92);padding:5px 10px;font:800 12px Inter,sans-serif;cursor:pointer;transition:transform .2s var(--ease)}
+.pass-heart:hover{transform:scale(1.1)}.pass-heart.on{background:#ff8a5c;color:#fff}.pass-heart.pop{animation:heartPop .35s var(--ease)}
+@keyframes heartPop{50%{transform:scale(1.35)}}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
@@ -850,7 +867,7 @@ function passportHTML(idx){const it=items[idx],pick=n=>MAKERS[(idx*3+n)%MAKERS.l
  const ev=[['Sep 2024',`Contributed by <b>${pick(0)}</b>. Collectively owned from day one.`],['Nov 2024',`Borrowed by <b>${pick(1)}</b> for “${esc(leg[0].t)}”.`],['Feb 2025',`Repaired: ${REPAIR[it.cat]||'Checked and cleaned'}.`],['Jun 2025',`Cared for over the summer by alumni caretaker <b>${pick(2)}</b>.`],['Fall 2026',`Back on campus at ${esc(it.loc)}. ${it.shared} creative uses so far.`]];
  return `<div class="modal-card share-modal pass-card"><div class="modal-info pass"><button class="modal-close" onclick="backToItem(${idx})" aria-label="Back to item">×</button>
  <div class="eyebrow">ITEM STORY</div><h2>${esc(it.name)}</h2><span class="proto-tag">Prototype data</span>
- <div class="pass-id"><div><small>Passport ID</small><b>RS-${1000+idx*37}</b></div><div><small>Held by</small><b>Collective ownership</b></div><div><small>Condition</small><b>${esc(it.condition)}</b></div></div>
+ <div class="pass-id"><div><small>Item ID</small><b>RS-${1000+idx*37}</b></div><div><small>Held by</small><b>Collective ownership</b></div><div><small>Condition</small><b>${esc(it.condition)}</b></div></div>
  <div class="pass-stats"><div><b>${it.shared}</b><small>creative uses</small></div><div><b>${new Set([pick(0),pick(1),pick(2)]).size+leg.length-1}</b><small>makers</small></div><div><b>1</b><small>repair</small></div><div><b>2</b><small>years in use</small></div></div>
  <h3>Journey</h3><ol class="pass-tl">${ev.map(e=>`<li><span>${e[0]}</span><p>${e[1]}</p></li>`).join('')}</ol>
  <h3>Made with this object</h3><div class="pass-gal">${leg.map(l=>`<figure>${ph(l.img,l.t)}<figcaption><b>${esc(l.t)}</b><span>${esc(l.m)}</span></figcaption></figure>`).join('')}</div>
@@ -939,6 +956,19 @@ window.openSessionModal=function(k){const p=PEOPLE[k];if(!p)return;const d=new D
   const pretty=new Date(dt+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
   modal.innerHTML=`<div class="modal-card" style="grid-template-columns:1fr;width:min(520px,100%)"><div class="modal-info" style="text-align:center;padding:64px 44px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button><img class="reshare-mark" src="reshare-mark.svg" alt="" style="margin:0 auto 25px"><div class="eyebrow">REQUEST SENT</div><h2>${esc(p.n)}<br>will reply soon.</h2><p class="lead" style="font-size:16px;margin:auto">${esc(pretty)} · ${esc(when)} · ${esc(fmt)}</p><button class="button dark" onclick="closeItem()">Done →</button></div></div>`}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-session]');if(a)openSessionModal(a.dataset.session)});
+/* item story: interactivity */
+(()=>{const _op=window.openPassport;window.openPassport=function(idx){_op(idx);const root=modal.querySelector('.pass');if(!root)return;
+ const lis=[...root.querySelectorAll('.pass-tl li')],tl=root.querySelector('.pass-tl');lis.forEach((li,i)=>li.style.setProperty('--i',i));
+ const tiles=[...root.querySelectorAll('.pass-stats>div')];
+ tiles.forEach(t=>{const b=t.querySelector('b'),n=parseInt(b.textContent)||0;let c=0;const step=Math.max(1,Math.ceil(n/16));const iv=setInterval(()=>{c=Math.min(n,c+step);b.textContent=c;if(c>=n)clearInterval(iv)},45)});
+ const pats=[/Borrowed|Back on campus/,/Contributed|Borrowed|Cared/,/Repaired/,/.*/];
+ tiles.forEach((t,ti)=>t.onclick=()=>{const was=t.classList.contains('on');tiles.forEach(x=>x.classList.remove('on'));lis.forEach(l=>l.classList.remove('hl'));tl.classList.remove('dim');
+  if(was)return;t.classList.add('on');lis.forEach(l=>{if(pats[ti].test(l.textContent))l.classList.add('hl')});if(ti<3)tl.classList.add('dim');tl.scrollIntoView({behavior:'smooth',block:'center'})});
+ const st=root.querySelector('.pass-stats');if(st&&!root.querySelector('.pass-hint'))st.insertAdjacentHTML('afterend','<p class="pass-hint">Tap a number to see its moments ↓</p>');
+ root.querySelectorAll('.pass-gal figure').forEach((f,i)=>{const t=(f.querySelector('b')||{}).textContent||'';let n=3+((t.length*7+i*5)%17),on=false;const h=document.createElement('button');h.className='pass-heart';h.type='button';h.setAttribute('aria-label','Love this project');
+  const draw=()=>{h.textContent=(on?'♥ ':'♡ ')+n;h.classList.toggle('on',on)};draw();
+  h.onclick=()=>{on=!on;n+=on?1:-1;draw();h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')};f.appendChild(h)})}})();
+
 
 /* ---------- Join network popup ---------- */
 window.openNetModal=function(i){const n=NET[i];if(!n)return;let want='';
