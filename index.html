@@ -489,6 +489,14 @@ html,body{overflow-x:clip}
 .item:hover{transform:translateY(-6px)!important;box-shadow:8px 8px 0 var(--yellow)!important;background:#5bb0fa!important;border-color:var(--ink)!important}
 .item:hover .item-img{transform:none!important;border-radius:26px 26px 0 0!important}
 .item:hover .item-img img{transform:scale(1.05)!important}
+.item{position:relative}
+@media(hover:hover){.item:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important;transition:transform .12s linear,box-shadow .4s var(--ease),background-color .4s var(--ease),border-color .3s ease!important}}
+.item:before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),transparent 65%)}
+.item:hover:before{opacity:1}
+.item .item-img:before{content:'Borrow it →';position:absolute;z-index:3;right:14px;bottom:14px;background:#fff;color:var(--ink);font:800 12px Inter,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--ink);opacity:0;transform:translateY(14px) scale(.9);transition:opacity .3s ease,transform .45s var(--ease)}
+.item:hover .item-img:before{opacity:1;transform:none}
+.item .tag{transition:transform .4s var(--ease),background-color .3s ease}.item:hover .tag{transform:translateY(-3px) rotate(-3deg);background:var(--yellow)}
+.item:active{transform:scale(.98)!important}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
@@ -963,6 +971,9 @@ window.openSessionModal=function(k){const p=PEOPLE[k];if(!p)return;const d=new D
   const pretty=new Date(dt+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
   modal.innerHTML=`<div class="modal-card" style="grid-template-columns:1fr;width:min(520px,100%)"><div class="modal-info" style="text-align:center;padding:64px 44px"><button class="modal-close" onclick="closeItem()" aria-label="Close">×</button><img class="reshare-mark" src="reshare-mark.svg" alt="" style="margin:0 auto 25px"><div class="eyebrow">REQUEST SENT</div><h2>${esc(p.n)}<br>will reply soon.</h2><p class="lead" style="font-size:16px;margin:auto">${esc(pretty)} · ${esc(when)} · ${esc(fmt)}</p><button class="button dark" onclick="closeItem()">Done →</button></div></div>`}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-session]');if(a)openSessionModal(a.dataset.session)});
+/* item cards: pointer tilt + spotlight */
+(()=>{let cur=null;const reset=c=>{c&&(c.style.removeProperty('--rx'),c.style.removeProperty('--ry'))};document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest&&e.target.closest('.item');if(cur&&cur!==c)reset(cur);cur=c;if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');c.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*8).toFixed(2)+'deg')},{passive:true})})();
+
 /* item story: interactivity */
 (()=>{const _op=window.openPassport;window.openPassport=function(idx){_op(idx);const root=modal.querySelector('.pass');if(!root)return;
  const lis=[...root.querySelectorAll('.pass-tl li')],tl=root.querySelector('.pass-tl');lis.forEach((li,i)=>li.style.setProperty('--i',i));
