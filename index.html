@@ -667,9 +667,9 @@ const cycle=document.querySelector('.cycle');if(cycle){const note=document.creat
 document.querySelectorAll('.impact .stat').forEach((stat,idx)=>{const value=stat.querySelector('strong');const target=value?.textContent;if(!target)return;
 const numeric=parseFloat(target.replace(/[^0-9.]/g,'')),suffix=target.replace(/[0-9.,]/g,''),dec=target.includes('.')?1:0,comma=target.includes(',');let raf=0;
 const fmt=v=>{let t=v.toFixed(dec);if(comma)t=Number(t).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return t+suffix};
-function run(){cancelAnimationFrame(raf);stat.classList.remove('counted');void stat.offsetWidth;stat.style.animationDelay=value.style.animationDelay=(idx*90)+'ms';stat.classList.add('counted');const start=performance.now()+idx*90,dur=1100;(function tick(now){const p=Math.max(0,Math.min(1,(now-start)/dur)),e=1-Math.pow(1-p,3);value.textContent=fmt(numeric*e);if(p<1)raf=requestAnimationFrame(tick);else value.textContent=target})(performance.now())}
+function run(){cancelAnimationFrame(raf);stat.classList.remove('counted');void stat.offsetWidth;stat.style.animationDelay=value.style.animationDelay='0ms';stat.classList.add('counted');const start=performance.now(),dur=1100;(function tick(now){const p=Math.max(0,Math.min(1,(now-start)/dur)),e=1-Math.pow(1-p,3);value.textContent=fmt(numeric*e);if(p<1)raf=requestAnimationFrame(tick);else value.textContent=target})(performance.now())}
 function reset(){cancelAnimationFrame(raf);value.textContent=fmt(0);stat.classList.remove('counted')}
-new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting?run():reset()),{threshold:.35}).observe(stat)});
+new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting?run():reset()),{threshold:.05}).observe(stat)});
 // Move impact methodology beneath the comparison, keeping the headline area clean
 const impactMethod=document.querySelector('#impact .section-copy'),impactComparison=document.querySelector('#impact .compare');if(impactMethod&&impactComparison){impactMethod.className='impact-disclaimer';impactComparison.after(impactMethod)}
 // Count personal dashboard numbers when the dashboard enters view
