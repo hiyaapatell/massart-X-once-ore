@@ -518,7 +518,14 @@ html,body{overflow-x:clip}
 .req-row b{display:block;font-size:14px;letter-spacing:-.02em;line-height:1.3}.req-row small{display:block;font-size:12px;color:#6a6c68;line-height:1.4}.req-row .mini{margin:0;flex:none}
 .req-row .mini.done{background:var(--ink);color:#fff;pointer-events:none}
 .modal-card:has(.modal-gallery){grid-template-columns:1fr!important;width:min(760px,100%)!important}
-.modal-card:has(.modal-gallery) .modal-gallery{min-height:0!important;height:280px!important}
+.modal-card:has(.modal-gallery){position:relative}
+.modal-card:has(.modal-gallery) .modal-gallery{position:absolute!important;left:48px;top:48px;width:96px!important;height:96px!important;min-height:0!important;border-radius:18px;overflow:hidden;z-index:1;cursor:pointer;box-shadow:0 0 0 1px var(--ink);transition:transform .3s var(--ease)}
+.modal-card:has(.modal-gallery) .modal-gallery:hover{transform:scale(1.05) rotate(-2deg)}
+.modal-card:has(.modal-gallery) .modal-gallery-controls{display:none!important}
+.modal-card:has(.modal-gallery) .modal-info{padding-top:48px!important}
+.modal-card:has(.modal-gallery) .modal-info>.eyebrow,.modal-card:has(.modal-gallery) .modal-info>h2,.modal-card:has(.modal-gallery) .modal-info>.avail{margin-left:116px}
+.modal-card:has(.modal-gallery) .modal-info>h2{font-size:26px!important}
+@media(max-width:560px){.modal-card:has(.modal-gallery) .modal-gallery{position:relative!important;left:0;top:0;width:100%!important;height:180px!important;border-radius:0;box-shadow:none}.modal-card:has(.modal-gallery) .modal-info>.eyebrow,.modal-card:has(.modal-gallery) .modal-info>h2,.modal-card:has(.modal-gallery) .modal-info>.avail{margin-left:0}}
 .modal-card:has(.modal-gallery) .modal-info{padding:36px 48px 44px!important}
 .item-modal .modal-card{width:min(760px,100%)}.item-modal .pass-card{width:min(760px,100%)!important}
 .modal-card:has(.modal-gallery) .modal-info h2{font-size:30px!important;line-height:1.1}
@@ -1025,7 +1032,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-session]')
    if(!w){g('rq-w').focus();toast('Say what it’s for.');return}
    store.set('rs-requests',[{t,by:new Date(dt+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}),why:w,n:'You'},...mine].slice(0,8));toast('Request posted.');openRequestModal('board')}};
  document.addEventListener('click',e=>{if(e.target.closest('[data-req]'))openRequestModal('form')});
- const _oi=openItem;openItem=function(idx){_oi(idx);const it=items[idx],info=modal.querySelector('.modal-info'),steps=info&&info.querySelector('.borrow-steps');if(!it||!steps||info.querySelector('.avl-wrap'))return;
+ const _oi=openItem;openItem=function(idx){_oi(idx);const gl=modal.querySelector('.modal-gallery');if(gl)gl.onclick=()=>changeModalImage(idx,1);const it=items[idx],info=modal.querySelector('.modal-info'),steps=info&&info.querySelector('.borrow-steps');if(!it||!steps||info.querySelector('.avl-wrap'))return;
   const base=new Date(),days=[...Array(14)].map((_,i)=>{const d=new Date(base);d.setDate(base.getDate()+i);return{d,busy:i>0&&((idx*5+i*7)%9)<3}});
   let nx=days.findIndex((x,i)=>i>0&&!x.busy&&days[i+1]&&!days[i+1].busy);if(nx<0)nx=days.findIndex(x=>!x.busy);
   const sk=SKILLS[it.name];
