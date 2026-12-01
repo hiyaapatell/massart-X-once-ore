@@ -483,6 +483,12 @@ html,body{overflow-x:clip}
 .pass-heart:hover{transform:scale(1.1)}.pass-heart.on{background:#ff8a5c;color:#fff}.pass-heart.pop{animation:heartPop .35s var(--ease)}
 @keyframes heartPop{50%{transform:scale(1.35)}}
 .net-card{transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-color .4s var(--ease)}.net-card:hover,.net-card:focus-visible{background:#5bb0fa}
+.item{border:1px solid transparent!important;border-radius:26px!important;overflow:hidden!important;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-color .4s var(--ease),border-color .3s ease!important}
+.item .item-img{border-radius:26px 26px 0 0!important}
+.item .item-info{padding:16px 20px 20px!important}
+.item:hover{transform:translateY(-6px)!important;box-shadow:8px 8px 0 var(--yellow)!important;background:#5bb0fa!important;border-color:var(--ink)!important}
+.item:hover .item-img{transform:none!important;border-radius:26px 26px 0 0!important}
+.item:hover .item-img img{transform:scale(1.05)!important}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
