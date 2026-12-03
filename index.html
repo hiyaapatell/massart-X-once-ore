@@ -529,6 +529,17 @@ html,body{overflow-x:clip}
 .modal-card:has(.modal-gallery) .modal-info{padding:36px 48px 44px!important}
 .item-modal .modal-card{width:min(760px,100%)}.item-modal .pass-card{width:min(760px,100%)!important}
 .modal-card:has(.modal-gallery) .modal-info h2{font-size:30px!important;line-height:1.1}
+
+/* item popup: restore two-column photo-left layout */
+@media(min-width:561px){
+.modal-card:has(.modal-gallery){grid-template-columns:1.05fr 1fr!important;width:min(880px,100%)!important;max-height:none!important;overflow:hidden!important}
+.modal-card:has(.modal-gallery) .modal-gallery{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:430px!important;border-radius:0!important;box-shadow:none!important;cursor:default;transform:none!important}
+.modal-card:has(.modal-gallery) .modal-gallery-controls{display:flex!important}
+.modal-card:has(.modal-gallery) .modal-info{padding:44px 40px!important}
+.modal-card:has(.modal-gallery) .modal-info>.eyebrow,.modal-card:has(.modal-gallery) .modal-info>h2,.modal-card:has(.modal-gallery) .modal-info>.avail{margin-left:0!important}
+.modal-card:has(.modal-gallery) .modal-info>h2{font-size:clamp(30px,4.4vw,46px)!important;line-height:1}
+}
+@media(min-width:561px){.modal-card:has(.modal-gallery){max-height:92vh!important}.modal-card:has(.modal-gallery) .modal-info{overflow-y:auto}}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
