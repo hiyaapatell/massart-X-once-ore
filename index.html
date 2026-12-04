@@ -540,6 +540,12 @@ html,body{overflow-x:clip}
 .modal-card:has(.modal-gallery) .modal-info>h2{font-size:clamp(30px,4.4vw,46px)!important;line-height:1}
 }
 @media(min-width:561px){.modal-card:has(.modal-gallery){max-height:92vh!important}.modal-card:has(.modal-gallery) .modal-info{overflow-y:auto}}
+
+.modal-card:has(.modal-gallery) .modal-actions{position:sticky;bottom:-44px;margin:18px -40px -44px;padding:14px 40px 24px;background:linear-gradient(to bottom,rgba(248,247,242,0),#f8f7f2 18%);display:grid;gap:10px;z-index:3}
+.modal-actions .borrow-steps{margin:0!important}.modal-actions>*{margin-top:0!important;margin-bottom:0!important}
+@media(max-width:560px){.modal-card:has(.modal-gallery) .modal-actions{position:static;margin:16px 0 0;padding:0;background:none}}
+@media(min-width:561px){.modal-card:has(.modal-gallery) .modal-info{max-height:92vh;box-sizing:border-box}.modal-card:has(.modal-gallery) .modal-gallery{height:auto}}
+@media(min-width:561px){.modal-card:has(.modal-gallery) .modal-actions{background:#f8f7f2!important;border-top:1px solid var(--line);padding-top:14px!important}}
 </style>
 </head>
 <body><main class="shell"><div class="topline"></div>
@@ -1167,4 +1173,6 @@ buildProjectUI();buildContribute();buildCommunity();buildSpaces();impactExtras()
 /* deep links */
 (()=>{const R={create:()=>go('explore'),'project-match':()=>startProject('screen printing posters'),'project-match-film':()=>startProject('filming an interview'),request:()=>{go('explore');openRequestModal('form')},'request-board':()=>{go('explore');openRequestModal('board')},availability:()=>{go('explore');openItem(0)},'skill-swap':()=>{go('explore');openItem(0);setTimeout(()=>{const r=document.querySelector('.skill-row');r&&r.scrollIntoView({block:'center',behavior:'smooth'})},400)},share:()=>go('share'),impact:()=>go('impact')};
  const route=()=>{const f=R[location.hash.slice(1)];if(f)setTimeout(f,350)};addEventListener('hashchange',route);route()})();
+
+;(function(){const _oiA=window.openItem;window.openItem=function(index){_oiA(index);const info=document.querySelector('.item-modal .modal-info');if(!info||info.querySelector('.modal-actions'))return;const st=info.querySelector('.borrow-steps'),map=[...info.querySelectorAll('.detail-toggle')].find(b=>/pickup map/i.test(b.textContent)),br=info.querySelector('.button.dark');if(!st||!map||!br)return;const w=document.createElement('div');w.className='modal-actions';info.appendChild(w);[st,map,br].forEach(e=>w.appendChild(e))};openItem=window.openItem})();
 </script></body></html>
